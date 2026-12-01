@@ -11,6 +11,10 @@ WSEC = {
     "think": ("Shapes, Patterns & Puzzles", "#0d9488", "#ccfbf1", "🧩", "Puzzle Champion",     "🧩"),
     "world": ("My World & Me",              "#be185d", "#fce7f3", "🌍", "Helping Hands Award", "🤲"),
     "isl":   ("Little Muslim Star",         "#15803d", "#dcfce7", "🕌", "Little Muslim Star",  "🌙"),
+    "poem":  ("Poems & Rhymes",             "#db2777", "#fce7f3", "🎵", "Poem Star",           "🎵"),
+    "story": ("Car Stories",                "#0369a1", "#e0f2fe", "📖", "Story Listener",      "📖"),
+    "car":   ("Car Club",                   "#dc2626", "#fee2e2", "🚗", "Car Champion",        "🏎️"),
+    "cut":   ("Cut, Paste & Match",         "#7c3aed", "#ede9fe", "✂️", "Cut & Paste Pro",     "✂️"),
     "ai":    ("Smart Thinker",              "#6d28d9", "#ede9fe", "🤖", "Smart Thinker",       "🤖"),
     "gen":   ("Worksheet Book",             "#b45309", "#fef3c7", "⭐", "",                    "⭐"),
 }

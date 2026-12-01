@@ -12,6 +12,13 @@ A 50-page, A4, pictorial Islamic homeschool roadmap & workbook for a 4-year-old.
 - Sections: Pencil Power (5) · Alphabet Hero (29: name, A–Z, big/small, missing letters) · Urdu Alif Bay (40: chart, one sheet per letter ا آ … ی, hidden letters ڑ ں ھ ء ے, matching, dots, missing letters) · Number Star (17) ·
   Shapes, Patterns & Puzzles (10) · My World & Me (10) · Little Muslim Star (18, incl. Noorani Qaida Lesson 1) · Smart Thinker / AI (10).
 
+## Cars, Poems & Stories Activity Book (companion)
+- **Print-ready PDF:** `output/MBZ_Cars_Poems_Stories.pdf` — 47 pages, **34 activities**, reward strip after every task, reward chart + badge after every section, certificate and answer key.
+- 🎵 Poems & Rhymes (8): My Little Red Car, Traffic Light Song, Five Little Cars, Wheels on the Car, Who Made It? — Allah!, Twinkle (Allah made you), Machhli Jal Ki Rani Hai, Lab Pe Aati Hai Dua (Iqbal)
+- 📖 Car Stories (3 stories + 3 activities): Muhammad's Little Red Car, Make Way for the Ambulance, The Bus That Waited — with the travel dua (43:13–14)
+- 🚗 Car Club (12): colour by number, vehicle words, road tracing, picture graph, land/water/air, car park counting, patterns, maze, size order, shadows, road safety, dream car
+- ✂️ Cut, Paste & Match (11): match the same, similar vehicles, number caterpillar, healthy plate, build my body, shape sort, build a house, build a car, big & small, finger counting, super review
+
 ## Workbook contents
 Cover · Introduction & profile · Table of contents · Daily routine · Morning & bedtime charts ·
 Weekly plan (2 pages) · Monday–Sunday day pages · Academic pages (alphabet, tracing, pre-writing, numbers, shapes,
@@ -27,6 +34,8 @@ python3 build/build.py      # writes output/MBZ_Homeschool_Workbook.html
 node build/render.js        # writes the PDF (needs Playwright + Chromium) and reports any page overflow
 python3 build/build_ws.py   # worksheet book HTML
 node build/render.js MBZ_Worksheet_Book.html
+python3 build/build_fun.py   # cars, poems & stories book
+node build/render.js MBZ_Cars_Poems_Stories.html
 ```
 Content lives in `build/p_*.py`; shared styles/illustrations in `build/lib.py`.
 Fonts (Fredoka, Nunito, Amiri) are under the SIL Open Font License.

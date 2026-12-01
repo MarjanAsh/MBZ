@@ -124,11 +124,12 @@ def ai_sheets():
 
 
 # ================================================================ BOOK PAGES (cover, guide, charts, key)
+BOOK = {"name": "Worksheet Book"}
 def _page(sec, title, sub, body, icon=None):
     label, c, s, ic, _, _ = WSEC[sec]
     return {"sec": sec, "html": f'''<section class="page ws" style="--c:{c};--s:{s}">
 <div class="wsh"><div class="ic em">{icon or ic}</div><div><div class="tag">{label}</div><h2>{title}</h2><div style="font-size:11.5px;color:#374151">{sub}</div></div></div>
-{body}<div class="ft"><span class="il">⭐ Worksheet Book for {CHILD}</span><span class="pn">{{PN}}</span></div></section>'''}
+{body}<div class="ft"><span class="il">⭐ {BOOK["name"]} for {CHILD}</span><span class="pn">{{PN}}</span></div></section>'''}
 
 
 def cover(sections):
@@ -193,9 +194,9 @@ def section_chart(sec, items):
             for it in items) + "</div>"
     else:
         rh = min(20, 140 / len(items) - 3.4)
-        sz = f"{max(5, min(9, rh * 0.7)):.1f}mm"
-        grid = '<table style="font-size:13px"><tr><th style="width:14mm">WS</th><th>Task</th><th class="center" style="width:30mm">My stars</th><th class="center" style="width:18mm">Sticker</th><th class="center" style="width:16mm">Done ✔</th></tr>' + "".join(
-            f'<tr><td class="fred" style="vertical-align:middle;color:var(--c)">{it["n"]}</td><td style="vertical-align:middle;font-size:14px"><b>{it["title"]}</b></td><td class="center" style="height:{rh:.1f}mm;vertical-align:middle">{star(sz) * 3}</td><td class="center" style="vertical-align:middle"><span class="circ" style="width:{sz};height:{sz}"></span></td><td class="center" style="vertical-align:middle"><span class="box"></span></td></tr>'
+        sz = f"{max(5, min(9.5, rh * 0.7)):.1f}mm"
+        grid = '<table style="font-size:13px"><tr><th style="width:14mm">WS</th><th>Task</th><th class="center" style="width:40mm">My stars</th><th class="center" style="width:18mm">Sticker</th><th class="center" style="width:16mm">Done ✔</th></tr>' + "".join(
+            f'<tr><td class="fred" style="vertical-align:middle;color:var(--c)">{it["n"]}</td><td style="vertical-align:middle;font-size:14px"><b>{it["title"]}</b></td><td class="center" style="height:{rh:.1f}mm;vertical-align:middle;white-space:nowrap">{star(sz) * 3}</td><td class="center" style="vertical-align:middle"><span class="circ" style="width:{sz};height:{sz}"></span></td><td class="center" style="vertical-align:middle"><span class="box"></span></td></tr>'
             for it in items) + "</table>"
     body = f'''<div class="wsi"><div class="act"><span class="em">🏆</span><b>Reward</b></div><div><div class="en">After each worksheet, colour your stars here. When every task is done, you win the <b>{bname}</b> badge!</div>
 <div class="ur">Har worksheet ke baad yahan sitare rang karo. Saare kaam mukammal hon to “{bname}” ka badge milega!</div></div></div>
