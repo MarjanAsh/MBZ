@@ -19,6 +19,13 @@ A 50-page, A4, pictorial Islamic homeschool roadmap & workbook for a 4-year-old.
 - 🚗 Car Club (12): colour by number, vehicle words, road tracing, picture graph, land/water/air, car park counting, patterns, maze, size order, shadows, road safety, dream car
 - ✂️ Cut, Paste & Match (11): match the same, similar vehicles, number caterpillar, healthy plate, build my body, shape sort, build a house, build a car, big & small, finger counting, super review
 
+## Talk, Ask & Help Book (companion)
+- **Print-ready PDF:** `output/MBZ_Talk_Ask_Help.pdf` — 22 pages
+- ❓ 70 basic questions with answers in 7 groups: About me · Body & health · My world · Numbers & thinking · Islam · Safety & manners · Feelings & AI — plus a Question Champion chart
+- 📖 Read-aloud story “Muhammad's Home School Adventure” (3 pages) + story questions & answers + “I CAN” confidence page
+- 🤔 His likely questions about home school, and curious why/where/how questions — with answers
+- 🧹 Little Helper: indoor jobs with Ammi, indoor play, outdoor activities, weekly helper plan & Helping Hands chart, certificate
+
 ## Workbook contents
 Cover · Introduction & profile · Table of contents · Daily routine · Morning & bedtime charts ·
 Weekly plan (2 pages) · Monday–Sunday day pages · Academic pages (alphabet, tracing, pre-writing, numbers, shapes,
@@ -36,6 +43,8 @@ python3 build/build_ws.py   # worksheet book HTML
 node build/render.js MBZ_Worksheet_Book.html
 python3 build/build_fun.py   # cars, poems & stories book
 node build/render.js MBZ_Cars_Poems_Stories.html
+python3 build/build_talk.py  # talk, ask & help book
+node build/render.js MBZ_Talk_Ask_Help.html
 ```
 Content lives in `build/p_*.py`; shared styles/illustrations in `build/lib.py`.
 Fonts (Fredoka, Nunito, Amiri) are under the SIL Open Font License.
