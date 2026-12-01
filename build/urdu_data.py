@@ -2,7 +2,7 @@
 
 # (letter, name, Urdu word, Roman word, English meaning, emoji) — words that START with the letter
 URDU = [
-    ("ا", "Alif", "انگور", "Angoor", "grapes", "🍇"), ("ب", "Bay", "بکری", "Bakri", "goat", "🐐"), ("پ", "Pay", "پتنگ", "Patang", "kite", "🪁"),
+    ("ا", "Alif", "انگور", "Angoor", "grapes", "🍇"), ("آ", "Alif Madd", "آم", "Aam", "mango", "🥭"), ("ب", "Bay", "بکری", "Bakri", "goat", "🐐"), ("پ", "Pay", "پتنگ", "Patang", "kite", "🪁"),
     ("ت", "Tay", "تتلی", "Titli", "butterfly", "🦋"), ("ٹ", "Ttay", "ٹماٹر", "Tamatar", "tomato", "🍅"), ("ث", "Say", "ثمر", "Samar", "fruit", "🍑"),
     ("ج", "Jeem", "جہاز", "Jahaz", "aeroplane", "✈️"), ("چ", "Chay", "چاند", "Chaand", "moon", "🌙"), ("ح", "Bari Hay", "حلوہ", "Halwa", "sweet dish", "🍮"),
     ("خ", "Khay", "خرگوش", "Khargosh", "rabbit", "🐇"), ("د", "Daal", "درخت", "Darakht", "tree", "🌳"), ("ڈ", "Ddaal", "ڈھول", "Dhol", "drum", "🥁"),
@@ -22,11 +22,11 @@ SPECIAL = [
     ("ھ", "Do-chashmi Hay", "بھالو", "Bhaalu", "bear", "🐻"), ("ء", "Hamza", "چائے", "Chaaye", "tea", "☕"), ("ے", "Bari Yay", "پتے", "Pattay", "leaves", "🍃"),
 ]
 
-# full chart order (39 letters)
-ORDER = "ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے".split()
+# full chart order (40 letters)
+ORDER = "ا آ ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے".split()
 ALL = {r[0]: r for r in URDU + SPECIAL}
 
 # similar-looking letters (for "find the letter" games)
-SIMILAR = {"ا": "ل", "ب": "پ ت ث", "پ": "ب ت ث", "ت": "ٹ ث ب", "ٹ": "ت ث", "ث": "ت ب", "ج": "چ ح خ", "چ": "ج خ", "ح": "ج خ", "خ": "ح ج",
+SIMILAR = {"ا": "آ ل", "آ": "ا ل", "ب": "پ ت ث", "پ": "ب ت ث", "ت": "ٹ ث ب", "ٹ": "ت ث", "ث": "ت ب", "ج": "چ ح خ", "چ": "ج خ", "ح": "ج خ", "خ": "ح ج",
            "د": "ڈ ذ ر", "ڈ": "د ذ", "ذ": "د ڈ", "ر": "ز ڑ و", "ز": "ر ژ", "ژ": "ز ر", "س": "ش", "ش": "س", "ص": "ض", "ض": "ص", "ط": "ظ", "ظ": "ط",
            "ع": "غ", "غ": "ع", "ف": "ق", "ق": "ف", "ک": "گ ل", "گ": "ک", "ل": "ا ک", "م": "ہ", "ن": "ب ت", "و": "ر ز", "ہ": "م", "ی": "ے ن"}

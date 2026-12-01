@@ -26,7 +26,7 @@ def find_row(ch, seed):
 def urdu_letter_ws(row, i):
     ch, name, word, roman, eng, emo = row
     body = f'''<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:3mm">
-<div class="tile" style="padding:1mm 2mm">{part(1, "Colour the big letter", "Bara harf rang karo")}{ar_outline(ch)}</div>
+<div class="tile" style="padding:1mm 2mm">{part(1, "Colour the big letter", "Bara harf rang karo")}{ar_outline(ch, 150, 300, 240, 0.76) if ch == "آ" else ar_outline(ch)}</div>
 <div class="tile" style="background:var(--s);border-color:var(--c);gap:1mm">{E(emo, 70)}{U(word, 38)}
 <div>{U(f"{ch} سے {word}", 26)}</div><div class="fred" style="font-size:15px">{name} se {roman} <span style="color:var(--c)">({eng})</span></div></div></div>
 {part(2, "Trace the letter — start from the RIGHT side ⬅️", "Harf trace karo — daayen se shuru")}{trace_row(ch, 6, 72, 760, True, "#22c55e", "Amiri", 700, arabic=True)}
@@ -46,14 +46,14 @@ def chart_ws():
         cells += (f'<div class="tile" style="padding:.4mm 0;gap:0;justify-content:space-between"><div style="display:flex;align-items:center;gap:1mm">{U(ch, 30, "line-height:1.5;color:#713f12")}{E(emo, 19)}</div>'
                   f'<div style="font-size:9px;font-weight:800;line-height:1.1">{name}</div><div style="display:flex;align-items:center;gap:1mm">{U(word, 13, "line-height:1.5")}'
                   f'<span style="width:3.6mm;height:3.6mm;border:2px solid var(--c);border-radius:50%;display:inline-block"></span></div></div>')
-    for t in ["محمد", "⭐", "🏆"]:
-        inner = U(t, 30) + '<div class="fred" style="font-size:9.5px;direction:ltr">My name!</div>' if t == "محمد" else E(t, 30) + f'<div class="fred" style="font-size:9.5px;direction:ltr">{"39 letters" if t == "⭐" else "MashaAllah!"}</div>'
+    for t in ["محمد", "⭐"]:
+        inner = U(t, 30) + '<div class="fred" style="font-size:9.5px;direction:ltr">My name!</div>' if t == "محمد" else E(t, 30) + f'<div class="fred" style="font-size:9.5px;direction:ltr">{"40 letters" if t == "⭐" else "MashaAllah!"}</div>'
         cells += f'<div class="tile" style="background:var(--s);border-style:dashed;border-color:var(--c)">{inner}</div>'
     body = part(1, "Point to each letter, say its name and its word. Colour the circle when you know it", "Har harf aur lafz bolo — yaad ho to daira rang karo") + \
         f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:1.4mm;direction:rtl">{cells}</div>'
-    return ws("urdu", "Urdu Alif Bay Chart", ["say", "colour"], "This is the whole Urdu Alif Bay! Read it from the RIGHT. Say “Alif se Angoor, Bay se Bakri…”.",
-              "Yeh poori Urdu Alif Bay hai! Daayen se parho: “Alif se Angoor, Bay se Bakri…”. Jo harf yaad ho us ka daira rang karo.",
-              body, "Urdu alphabet recognition (39 letters)", tip="Stick this chart on the wall and say 5 letters every day.")
+    return ws("urdu", "Urdu Alif Bay Chart", ["say", "colour"], "This is the whole Urdu Alif Bay! Read it from the RIGHT. Say “Alif se Angoor, Alif Madd se Aam, Bay se Bakri…”.",
+              "Yeh poori Urdu Alif Bay hai! Daayen se parho: “Alif se Angoor, Alif Madd se Aam, Bay se Bakri…”. Jo harf yaad ho us ka daira rang karo.",
+              body, "Urdu alphabet recognition (40 letters)", tip="Stick this chart on the wall and say 5 letters every day.")
 
 
 def special_ws():
@@ -93,17 +93,17 @@ def dots_ws():
 
 
 def missing_ws():
-    rows = [("ا ب _ ت", "پ", ["پ", "س", "م"]), ("ج چ _ خ", "ح", ["ل", "ح", "و"]), ("د ڈ _ ر", "ذ", ["ذ", "ک", "ن"]),
+    rows = [("ا آ _ پ", "ب", ["ب", "س", "م"]), ("ج چ _ خ", "ح", ["ل", "ح", "و"]), ("د ڈ _ ر", "ذ", ["ذ", "ک", "ن"]),
             ("س ش _ ض", "ص", ["ع", "ب", "ص"]), ("ع _ ف ق", "غ", ["غ", "ی", "د"]), ("ک گ ل _", "م", ["ر", "م", "ت"])]
     rr = []
     for s, a, opts in rows:
         seq = " ".join(f'<span style="color:var(--c)">⬚</span>' if t == "_" else t for t in s.split())
         rr.append((f'<div style="direction:rtl;text-align:right">{U(seq, 34, "letter-spacing:4px")}</div>', [(U(o, 40), "") for o in opts]))
     body = part(1, "Read from the RIGHT. Which letter is missing in the box? Circle it", "Daayen se parho — ghaib harf par daira lagao") + circle_rows(rr, 40, "70mm") + \
-        '<div class="note center">Sing the Alif Bay together first: “Alif, Bay, Pay, Tay, Ttay, Say…” 🎵</div>'
+        '<div class="note center">Sing the Alif Bay together first: “Alif, Alif Madd, Bay, Pay, Tay, Ttay, Say…” 🎵</div>'
     return ws("urdu", "Missing Letters (Alif Bay order)", ["circle", "say"], "Read each row from right to left. One letter is missing — circle the right one.",
               "Har qatar daayen se baayen parho. Aik harf ghaib hai — sahi harf par daira lagao.", body, "Alif Bay order",
-              answer="پ · ح · ذ · ص · غ · م")
+              answer="ب · ح · ذ · ص · غ · م")
 
 
 def urdu_sheets():

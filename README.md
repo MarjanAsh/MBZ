@@ -6,10 +6,10 @@ A 50-page, A4, pictorial Islamic homeschool roadmap & workbook for a 4-year-old.
 - **HTML version:** `output/MBZ_Homeschool_Workbook.html` (open in a browser → Print → A4, margins none, background graphics on)
 
 ## Worksheet Book (companion)
-- **Print-ready PDF:** `output/MBZ_Worksheet_Book.pdf` — 155 pages, **138 solvable worksheets**
+- **Print-ready PDF:** `output/MBZ_Worksheet_Book.pdf` — 156 pages, **139 solvable worksheets**
 - Every worksheet: clear instructions (English + Roman Urdu), action icons, name/date, and a **reward strip** (3 stars, feeling face, sticker, parent sign).
 - Every section (8) ends with a **reward chart + cut-out badge**; the book ends with a grand badge chart, certificate and an **answer key** for parents.
-- Sections: Pencil Power (5) · Alphabet Hero (29: name, A–Z, big/small, missing letters) · Urdu Alif Bay (39: chart, one sheet per letter ا–ی, hidden letters ڑ ں ھ ء ے, matching, dots, missing letters) · Number Star (17) ·
+- Sections: Pencil Power (5) · Alphabet Hero (29: name, A–Z, big/small, missing letters) · Urdu Alif Bay (40: chart, one sheet per letter ا آ … ی, hidden letters ڑ ں ھ ء ے, matching, dots, missing letters) · Number Star (17) ·
   Shapes, Patterns & Puzzles (10) · My World & Me (10) · Little Muslim Star (18, incl. Noorani Qaida Lesson 1) · Smart Thinker / AI (10).
 
 ## Workbook contents
