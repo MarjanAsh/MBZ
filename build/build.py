@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 groups = [
     ("routine", "Daily Routine", [S.routine_page(), S.morning_bedtime()]),
     ("week", "Day-Wise Weekly Homeschool Plan", [S.weekly_table(), S.weekly_table2()] + [S.day_page(d) for d in S.DAYS]),
-    ("academic", "Academic Learning Pages", [A.alphabet(), A.tracing(), A.prewriting(), A.numbers(), A.shapes(), A.match_sort(), A.vocab_gk()]),
+    ("academic", "Academic Learning Pages", [A.alphabet(), A.urdu_alif_bay(), A.tracing(), A.prewriting(), A.numbers(), A.shapes(), A.match_sort(), A.vocab_gk()]),
     ("fun", "Fun Learning Pages", [F.sensory(), F.movement_story(), F.cut_paste(), F.life_skills()]),
     ("islamic", "Islamic Learning Pages", [F.who_is_allah(), F.prophet(), F.magic_words(), F.duas(), F.kalima_surahs(), F.salah_masjid(), F.manners(), F.stories(), F.identity()]),
     ("ai", "AI & Smart Thinking Pages", [R.what_is_ai(), R.thinking_games(), R.safe_tech(), R.ai_parent()]),

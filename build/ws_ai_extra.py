@@ -159,7 +159,7 @@ def how_to(n_total):
     stars = "".join(f'<div class="center" style="background:#fff;border-radius:4mm;padding:2mm"><div>{star("9mm", "#f59e0b", "#fde047") * k}{star("9mm") * (3 - k)}</div><div class="fred" style="font-size:12.5px">{t}</div><div class="ru" style="font-size:10px">{u}</div></div>'
                     for k, t, u in [(1, "I tried!", "Koshish ki"), (2, "Good job!", "Achha kiya"), (3, "Excellent!", "Zabardast!")])
     week = '<table style="font-size:11px"><tr><th>Day</th><th>Worksheets to use</th></tr>' + "".join(f"<tr><td><b>{d}</b></td><td>{w}</td></tr>" for d, w in [
-        ("Mon", "Letter of the week (Alphabet Hero) + 1 Pencil Power sheet"), ("Tue", "Number of the week (Number Star)"), ("Wed", "Shapes, Patterns & Puzzles"),
+        ("Mon", "Letter of the week (Alphabet Hero) + 1 Pencil Power sheet"), ("Tue", "Number of the week (Number Star) + Urdu harf of the week (Alif Bay)"), ("Wed", "Shapes, Patterns & Puzzles"),
         ("Thu", "My World & Me"), ("Fri", "Little Muslim Star + review the week's sheets"), ("Sat", "Smart Thinker (AI) — fun day!"), ("Sun", "Islamic story sheet (Nuh, Yunus, Sulaiman, thirsty dog) — light")]) + "</table>"
     body = f'''<div class="card" style="--c:#b45309"><h3>🧭 How to use this book <span class="ru" style="font-weight:400">(Yeh kitaab kaise istemal karein)</span></h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm">{st}</div></div>
 <div class="g2"><div class="card" style="--c:#d97706"><h3>⭐ What the stars mean</h3><div style="display:flex;flex-direction:column;gap:2mm">{stars}</div><div class="note" style="margin-top:1.5mm">Always praise <b>effort</b>. Even 1 star is a win! Never take stars away.</div></div>
@@ -176,11 +176,11 @@ def contents(entries):
 <div style="flex:1"><div class="fred" style="font-size:14px;color:{c}">{lab}</div><div style="font-size:10.5px;color:#4b5563">{desc}</div></div>
 <span class="fred" style="font-size:11px;color:#4b5563">{rng}</span><span class="fred" style="background:{c};color:#fff;border-radius:99px;padding:.4mm 3mm;font-size:12px">p. {pn}</span></div>'''
                    for (lab, c, s, ic), desc, rng, pn in entries)
-    path = "".join(f'<div class="center"><div style="width:20mm;height:20mm;margin:0 auto;border-radius:50%;border:3px dashed {c};background:#fff;display:grid;place-items:center"><span class="em" style="font-size:30px">{ic}</span></div><div class="fred" style="font-size:10.5px;margin-top:1mm">{lab}</div></div>'
+    path = "".join(f'<div class="center"><div style="width:18mm;height:18mm;margin:0 auto;border-radius:50%;border:3px dashed {c};background:#fff;display:grid;place-items:center"><span class="em" style="font-size:30px">{ic}</span></div><div class="fred" style="font-size:10.5px;margin-top:1mm">{lab}</div></div>'
                    for (lab, c, s, ic), _, _, _ in entries[:-1])
     body = f'''<div style="display:flex;flex-direction:column;gap:2.2mm">{rows}</div>
 <div class="card grow" style="--c:#b45309;display:flex;flex-direction:column"><h3>🗺️ My Learning Path — colour each circle when the section is finished!</h3>
-<div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);align-items:center;background:repeating-linear-gradient(90deg,transparent 0 6mm,#fde68a 6mm 9mm) center/100% 3px no-repeat">{path}</div>
+<div style="flex:1;display:grid;grid-template-columns:repeat({len(entries) - 1},1fr);align-items:center;background:repeating-linear-gradient(90deg,transparent 0 6mm,#fde68a 6mm 9mm) center/100% 3px no-repeat">{path}</div>
 <div class="center fred" style="font-size:14px;color:#15803d">🏁 Start → … → 🏆 Finish! &nbsp; You can do it, InshaAllah!</div></div>'''
     return _page("gen", "Contents", "Every section ends with its own reward chart and badge.", body, "📚")
 
@@ -188,7 +188,7 @@ def contents(entries):
 def section_chart(sec, items):
     label, c, s, ic, bname, bem = WSEC[sec]
     if len(items) > 18:
-        grid = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;flex:1">' + "".join(
+        grid = f'<div style="display:grid;grid-template-columns:repeat({6 if len(items) > 30 else 5},1fr);gap:2mm;flex:1">' + "".join(
             f'<div class="tile" style="padding:1.2mm"><div class="fred" style="font-size:11px;color:var(--c)">WS {it["n"]}</div><div class="fred" style="font-size:13px;text-align:center;line-height:1.1">{it["title"].replace("Letter ", "")}</div><div>{star("6.5mm") * 3}</div></div>'
             for it in items) + "</div>"
     else:
@@ -213,12 +213,12 @@ def grand_chart(secs):
                    f'<div style="width:15mm;height:15mm;border-radius:50%;border:3px dashed {c};display:grid;place-items:center;background:#fff"><span class="em" style="font-size:24px">{be}</span></div>'
                    f'<div><div class="fred" style="font-size:15px;color:{c}">{bn}</div><div style="font-size:10.5px">{lab} · {n} worksheets</div></div>'
                    f'<div style="font-size:11px">Badge won on: {write_line("30mm")}</div></div>' for (lab, c, s, ic, bn, be), n in secs)
-    body = f'''<div class="wsi"><div class="act"><span class="em">🏅</span><b>Badges</b></div><div><div class="en">Every time you finish a section, stick or draw your badge here. Collect all 7!</div><div class="ur">Har section mukammal hone par yahan badge lagao. Saare 7 jama karo!</div></div></div>
+    body = f'''<div class="wsi"><div class="act"><span class="em">🏅</span><b>Badges</b></div><div><div class="en">Every time you finish a section, stick or draw your badge here. Collect all 8!</div><div class="ur">Har section mukammal hone par yahan badge lagao. Saare 8 jama karo!</div></div></div>
 <div style="display:flex;flex-direction:column;gap:2mm">{rows}</div>
 <div class="card" style="--c:#b45309"><h3>🪜 My Reward Ladder <span class="ru" style="font-weight:400">(Inaam ki seerhi)</span></h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;font-size:11.5px">
-{"".join(f'<div class="center" style="background:#fef3c7;border-radius:3mm;padding:2mm"><div class="fred" style="font-size:16px">{a}</div><div>{b}</div></div>' for a, b in [("1 badge", "Favourite story 📖"), ("3 badges", "Park / outing 🎡"), ("5 badges", "Special treat 🍦"), ("All 7 badges", "Big certificate + family celebration 🏆")])}</div></div>
+{"".join(f'<div class="center" style="background:#fef3c7;border-radius:3mm;padding:2mm"><div class="fred" style="font-size:16px">{a}</div><div>{b}</div></div>' for a, b in [("1 badge", "Favourite story 📖"), ("3 badges", "Park / outing 🎡"), ("5 badges", "Special treat 🍦"), ("All 8 badges", "Big certificate + family celebration 🏆")])}</div></div>
 <div class="speech center" style="--c:#b45309;font-size:15px">“Keep going, {CHILD}! Every worksheet makes your brain stronger. MashaAllah!” 🌟</div>'''
-    return _page("gen", "My Badge Collection — Grand Reward Chart", "Collect all 7 section badges!", body, "🏅")
+    return _page("gen", "My Badge Collection — Grand Reward Chart", "Collect all 8 section badges!", body, "🏅")
 
 
 def certificate(total):
@@ -226,7 +226,7 @@ def certificate(total):
 <div class="em" style="font-size:46px">🏆 🌙 ⭐</div><div class="fred" style="font-size:36px;color:#92400e">Certificate of Completion</div>
 <div style="font-size:15px">This certificate is proudly presented to</div><div class="fred" style="font-size:40px;color:#111">{CHILD}</div>
 <div style="font-size:15px;max-width:150mm">for completing <b>all {total} worksheets</b> of the <b>Bismillah Learning Journey Worksheet Book</b> with effort, patience and a big smile!</div>
-<div style="display:flex;gap:4mm;justify-content:center;flex-wrap:wrap">{"".join(f'<span class="em" style="font-size:28px">{WSEC[k][5]}</span>' for k in ["pre", "abc", "num", "think", "world", "isl", "ai"])}</div>
+<div style="display:flex;gap:4mm;justify-content:center;flex-wrap:wrap">{"".join(f'<span class="em" style="font-size:28px">{WSEC[k][5]}</span>' for k in ["pre", "abc", "urdu", "num", "think", "world", "isl", "ai"])}</div>
 <div class="ar" style="font-size:26px;color:#15803d">مَا شَاءَ اللَّهُ · بَارَكَ اللَّهُ فِيكَ</div><div class="fred" style="font-size:15px;color:#15803d">MashaAllah! BarakAllahu feek!</div>
 <div style="display:flex;justify-content:space-around;width:100%;margin-top:6mm;font-size:13px"><div>Date<br>{write_line("44mm")}</div><div>Ammi<br>{write_line("44mm")}</div><div>Abbu<br>{write_line("44mm")}</div></div></div>'''
     return _page("gen", "Certificate of Completion", "Print, sign and frame it!", body, "🎓")
@@ -234,7 +234,7 @@ def certificate(total):
 
 def answer_pages(reg, per=None):
     items = [r for r in reg if r["answer"]]
-    per = per or -(-len(items) // 3)
+    per = per or -(-len(items) // 4)
     pages = []
     for i in range(0, len(items), per):
         chunk = items[i:i + per]

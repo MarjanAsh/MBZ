@@ -123,3 +123,20 @@ def vocab_gk():
         ["Name 3 animals and their sounds.", "What do we wear when it is cold?", "Who helps us when we are sick?"],
         ["Speaks in 4–6 word sentences", "Follows 2-step instructions", "Names 5 items per category", "Answers ‘why/what’ questions"],
         "Category word boxes with emojis; speech bubbles for speaking starters", icon="🗣️", practice_title="📖 Word bank — say it, show it, use it in a sentence")
+
+
+def urdu_alif_bay():
+    from urdu_data import ORDER, ALL
+    cells = "".join(
+        f'<div class="center" style="background:{COLS[i % 8]};border-radius:2.5mm;padding:0"><div style="display:flex;justify-content:center;align-items:center;gap:1mm"><span style="font-family:Amiri;font-weight:700;font-size:23px;line-height:1.35">{ch}</span><span class="em" style="font-size:16px">{ALL[ch][5]}</span></div>'
+        f'<div style="font-family:Amiri;font-size:12px;line-height:1.3;direction:rtl">{ALL[ch][2]}</div><div style="font-size:8.5px;font-weight:700">{ALL[ch][1]}</div></div>'
+        for i, ch in enumerate(ORDER))
+    grid = f'<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:1.3mm;direction:rtl">{cells}<div class="center" style="background:#fff;border:2px dashed #93c5fd;border-radius:2.5mm;display:grid;place-items:center;font-size:9px;direction:ltr">39 letters<br>MashaAllah!</div></div>'
+    return topic_page("academic", "Urdu Alif Bay (اردو حروفِ تہجی)", "Learn our national language’s letters with pictures — right to left, one harf a week, side by side with English.",
+        ['39 Urdu letters <span style="font-family:Amiri;unicode-bidi:isolate">ا</span> to <span style="font-family:Amiri;unicode-bidi:isolate">ے</span>', "Bay se Bakri — letter + word", "Reading right ⬅️ left", 'Dots change letters: <span style="font-family:Amiri;unicode-bidi:isolate">ب</span> <span style="font-family:Amiri;unicode-bidi:isolate">ت</span> <span style="font-family:Amiri;unicode-bidi:isolate">ث</span>', 'Hidden letters <span style="font-family:Amiri;unicode-bidi:isolate">ڑ ں ھ ء ے</span>'],
+        ["Teach <b>1 Urdu harf per week</b> beside the English letter of the week.", "Always say: <b>“Bay se Bakri”</b> — letter, sound, word, picture.", "Trace from the <b>right side</b>; point out the <b>dots</b> every time.", "Use the <b>Urdu Alif Bay</b> section of the Worksheet Book (chart + one sheet per letter)."],
+        ["<b>Harf hunt:</b> find the letter on Urdu signs, newspapers, cereal boxes.", "<b>Play-dough letters</b> and finger-writing in a sand tray (right to left).", '<b>Dots game:</b> put buttons as dots — <span style="font-family:Amiri;unicode-bidi:isolate">ب</span> (1), then <span style="font-family:Amiri;unicode-bidi:isolate">ت</span> (2), then <span style="font-family:Amiri;unicode-bidi:isolate">ث</span> (3)!', "<b>Alif Bay song</b> and a picture walk: ‘Alif se Angoor…’"],
+        grid, "Colour the big harf · trace from the right · circle the letter among look-alikes · match harf to picture · count the dots · missing letter in order",
+        ["Bay se…? (Bakri!)", 'How many dots does <span style="font-family:Amiri;unicode-bidi:isolate">ت</span> have?', "Which side do we start Urdu writing?"],
+        ["Says 10+ Urdu letter names", "Matches harf to picture", 'Tells <span style="font-family:Amiri;unicode-bidi:isolate">ب ت ث</span> apart by dots', "Traces from right to left"],
+        "Urdu alphabet chart with a picture for every harf", icon="✍️", practice_title="✍️ Alif Bay chart — read from the RIGHT: “Alif se Angoor, Bay se Bakri…”")

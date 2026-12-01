@@ -3,17 +3,17 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import CSS, CHILD
 from ws_lib import WS_CSS, REG, WSEC
-import ws_pre_abc as A, ws_num_think as N, ws_world_isl as W, ws_ai_extra as X
+import ws_pre_abc as A, ws_num_think as N, ws_world_isl as W, ws_ai_extra as X, ws_urdu as UR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DESC = {"pre": "Lines, curves, circles and a masjid maze", "abc": "My name, letters A–Z with phonics, big & small, missing letters",
+DESC = {"pre": "Lines, curves, circles and a masjid maze", "abc": "My name, letters A–Z with phonics, big & small, missing letters", "urdu": "Alif Bay chart, every Urdu letter ا–ی, hidden letters, dots, matching",
         "num": "Numbers 1–10, teens 11–20, number line, more/less, dot-to-dot", "think": "Shapes, colour by code, patterns, shadows, odd one out, sorting",
         "world": "Senses, family, food, helpers, weather, feelings, hygiene, safety", "isl": "Allah the Creator, Noorani Qaida, duas, wudu, salah, masjid, good deeds, Prophet stories",
         "ai": "Smart machines, robot paths, steps, if-then, sorting, debugging, screen safety"}
-ORDER = ["pre", "abc", "num", "think", "world", "isl", "ai"]
+ORDER = ["pre", "abc", "urdu", "num", "think", "world", "isl", "ai"]
 
-section_pages = {"pre": A.pre_sheets(), "abc": A.abc_sheets(), "num": N.num_sheets(), "think": N.think_sheets(),
+section_pages = {"pre": A.pre_sheets(), "abc": A.abc_sheets(), "urdu": UR.urdu_sheets(), "num": N.num_sheets(), "think": N.think_sheets(),
                  "world": W.world_sheets(), "isl": W.isl_sheets(), "ai": X.ai_sheets()}
 total = len(REG)
 counts = [(WSEC[k], len(section_pages[k])) for k in ORDER]

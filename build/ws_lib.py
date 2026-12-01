@@ -6,6 +6,7 @@ WSEC = {
     # key: (label, colour, soft, icon, badge name, badge emoji)
     "pre":   ("Pencil Power",               "#0369a1", "#e0f2fe", "✏️", "Pencil Power Pro",    "✏️"),
     "abc":   ("Alphabet Hero",              "#1d4ed8", "#dbeafe", "🔤", "Alphabet Hero",       "🔤"),
+    "urdu":  ("Urdu Alif Bay",              "#a16207", "#fef9c3", "✍️", "Alif Bay Hero",       "✍️"),
     "num":   ("Number Star",                "#ea580c", "#ffedd5", "🔢", "Number Star",         "🔢"),
     "think": ("Shapes, Patterns & Puzzles", "#0d9488", "#ccfbf1", "🧩", "Puzzle Champion",     "🧩"),
     "world": ("My World & Me",              "#be185d", "#fce7f3", "🌍", "Helping Hands Award", "🤲"),
