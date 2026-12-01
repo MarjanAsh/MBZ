@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DESC = {"pre": "Lines, curves, circles and a masjid maze", "abc": "My name, letters A–Z with phonics, big & small, missing letters",
         "num": "Numbers 1–10, teens 11–20, number line, more/less, dot-to-dot", "think": "Shapes, colour by code, patterns, shadows, odd one out, sorting",
-        "world": "Senses, family, food, helpers, weather, feelings, hygiene, safety", "isl": "Allah the Creator, duas, wudu, salah, masjid, good deeds, Prophet stories",
+        "world": "Senses, family, food, helpers, weather, feelings, hygiene, safety", "isl": "Allah the Creator, Noorani Qaida, duas, wudu, salah, masjid, good deeds, Prophet stories",
         "ai": "Smart machines, robot paths, steps, if-then, sorting, debugging, screen safety"}
 ORDER = ["pre", "abc", "num", "think", "world", "isl", "ai"]
 

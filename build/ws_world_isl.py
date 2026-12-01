@@ -295,6 +295,40 @@ def ikhlas_ws():
               answer="Al-Ikhlas has 4 ayahs → 4 stars", tip="Listen to a qualified reciter first; check the text with your Mushaf.")
 
 
+QAIDA = [("ا", "Alif"), ("ب", "Baa"), ("ت", "Taa"), ("ث", "Saa"), ("ج", "Jeem"), ("ح", "Haa"), ("خ", "Khaa"), ("د", "Daal"), ("ذ", "Zaal"), ("ر", "Raa"),
+         ("ز", "Zaa"), ("س", "Seen"), ("ش", "Sheen"), ("ص", "Suaad"), ("ض", "Zuaad"), ("ط", "Toa"), ("ظ", "Zoa"), ("ع", "Ain"), ("غ", "Ghain"), ("ف", "Faa"),
+         ("ق", "Qaaf"), ("ک", "Kaaf"), ("ل", "Laam"), ("م", "Meem"), ("ن", "Noon"), ("و", "Waao"), ("ہ", "Haa"), ("ء", "Hamza"), ("ی", "Yaa")]
+HEAVY = set("خصضغطقظ")
+
+
+def qaida_ws():
+    cells = ""
+    for ch, name in QAIDA:
+        heavy = ch in HEAVY
+        bg, bd = ("#bbf7d0", "#15803d") if heavy else ("#fff", "#86efac")
+        cells += (f'<div style="background:{bg};border:2.5px solid {bd};border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0 0 1mm">'
+                  f'<div class="ar" style="font-size:38px;line-height:1.85;height:15mm;color:#14532d;font-weight:700;overflow:visible">{ch}</div>'
+                  f'<div style="display:flex;align-items:center;gap:1.2mm;direction:ltr"><span class="fred" style="font-size:11.5px">{name}</span>'
+                  f'<span style="width:4.2mm;height:4.2mm;border:2px solid #15803d;border-radius:50%;background:#fff;display:inline-block"></span></div></div>')
+    cells += ('<div style="background:var(--s);border:2.5px dashed #15803d;border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
+              '<span class="em" style="font-size:26px">🌟</span><div class="fred" style="font-size:11px;direction:ltr">29 letters<br>MashaAllah!</div></div>')
+    families = "".join(f'<span style="background:#fff;border:2px solid #86efac;border-radius:2.5mm;padding:0 2.4mm" class="ar">{g}</span>'
+                       for g in ["ب ت ث", "ج ح خ", "د ذ", "ر ز", "س ش", "ص ض", "ط ظ", "ع غ", "ف ق"])
+    body = (f'<div class="tile" style="background:linear-gradient(90deg,#14532d,#15803d);border:none;flex-direction:row;justify-content:space-between;padding:1.6mm 5mm">'
+            f'<div class="fred" style="color:#fff;font-size:15px">📖 Lesson 1 · Single letters<div style="font-size:11px;color:#bbf7d0;font-family:Nunito">Huroof-e-Mufradat — read from RIGHT ⬅️ to left</div></div>'
+            f'<div class="ar" style="color:#fde68a;font-size:26px;line-height:1.5">نورانی قاعدہ · حروفِ مفردات</div></div>'
+            + part(1, "Point, listen and say each letter. Colour its circle when you know it", "Ungli rakho, suno, parho — yaad ho to daira rang karo")
+            + f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:1.8mm;direction:rtl">{cells}</div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm">'
+            + f'<div class="tile" style="align-items:flex-start;padding:1.6mm 3mm"><div class="fred" style="font-size:12.5px;color:var(--c)">💪 Heavy letters (dark boxes)</div><div class="ar" style="font-size:30px;line-height:1.6;align-self:center">خ ص ض غ ط ق ظ</div><div style="font-size:10.5px">Say them with a <b>full, round mouth</b>. <span class="ru">(Moti awaaz se parhein)</span></div></div>'
+            + f'<div class="tile" style="align-items:flex-start;padding:1.6mm 3mm"><div class="fred" style="font-size:12.5px;color:var(--c)">👨‍👩‍👦 Letter families — same shape, different dots</div><div style="display:flex;flex-wrap:wrap;gap:1.2mm;direction:rtl;font-size:20px;line-height:1.5">{families}</div></div></div>')
+    return ws("isl", "Noorani Qaida · Lesson 1", ["say", "colour"],
+              "Qaida time! Point to each letter. Listen to Ammi/Abbu, then say it yourself. Colour the small circle when you know the letter.",
+              "Qaida ka waqt! Har harf par ungli rakho. Ammi/Abbu se suno, phir khud parho. Jab harf yaad ho jaye to chhota daira rang karo.",
+              body, "Arabic letters (Huroof-e-Mufradat) — the first step to reading the Qur'an",
+              tip="2–3 new letters a day + revise the old ones. Learn correct makhraj from a qualified Qari or Qaida audio.")
+
+
 def isl_sheets():
-    return [allah_made_ws(), thankful_ws(), arabic_trace_ws(), magic_words_ws(), dua_cards_ws(), wudu_ws(), salah_pos_ws(), rakats_ws(), masjid_colour_ws(),
+    return [allah_made_ws(), thankful_ws(), arabic_trace_ws(), qaida_ws(), magic_words_ws(), dua_cards_ws(), wudu_ws(), salah_pos_ws(), rakats_ws(), masjid_colour_ws(),
             masjid_manners_ws(), good_deeds_ws(), ark_ws(), yunus_ws(), ant_maze_ws(), dog_maze_ws(), identity_ws(), ikhlas_ws()]
