@@ -1,5 +1,17 @@
 # Bismillah Learning Journey — Muhammad bin Zarkhaiz
 
+## ⭐ Final combined book
+**`output/MBZ_Complete_Homeschool_Book.pdf` — 279 pages** (master cover + 2 contents pages + all 4 books), with PDF bookmarks for every book, section and page, and a continuous page number in the top-right corner.
+Rebuild it with `python3 build/merge.py` after rendering the four books.
+
+| Part | Pages in final PDF | Own pages |
+|---|---|---|
+| Master cover & contents | 1–3 | 3 |
+| Book 1 · Homeschool Roadmap Workbook | 4–54 | 51 |
+| Book 2 · Worksheet Book | 55–210 | 156 |
+| Book 3 · Cars, Poems & Stories | 211–257 | 47 |
+| Book 4 · Talk, Ask & Help | 258–279 | 22 |
+
 A 50-page, A4, pictorial Islamic homeschool roadmap & workbook for a 4-year-old.
 
 - **Print-ready PDF:** `output/MBZ_Homeschool_Workbook.pdf`
