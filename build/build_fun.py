@@ -18,16 +18,11 @@ total = len(REG)
 counts = [(WSEC[k], len([r for r in REG if r["sec"] == k])) for k in ORDER]
 
 front = [F.cover(counts, total), F.how_to(total)]
-body, toc, pn = [], [], len(front) + 2
-for k in ORDER:
-    items = [r for r in REG if r["sec"] == k]
-    lab, c, s, ic, _, _ = WSEC[k]
-    toc.append(((lab, c, s, ic), DESC[k], f'WS {items[0]["n"]}–{items[-1]["n"]}', pn))
-    body += sec_pages[k] + [X.section_chart(k, items)]
-    pn += len(sec_pages[k]) + 1
-end = [F.certificate(total)] + X.answer_pages(REG, 20)
-toc.append((("Certificate & Answer Key", "#b45309", "#fef3c7", "🏆"), "Super Driver certificate and answers for parents", "", pn))
-pages = front + [X.contents(toc)] + body + end
+items = {k: [r for r in REG if r["sec"] == k] for k in ORDER}
+body = sec_pages["poem"] + sec_pages["story"] + [X.pair_chart("poem", items["poem"], "story", items["story"])] + \
+    sec_pages["car"] + sec_pages["cut"] + [X.pair_chart("car", items["car"], "cut", items["cut"])]
+end = X.answer_pages(REG, 99)   # one answer page; the Super Driver certificate is on the final certificates page of Book 4
+pages = front + body + end
 html = "".join(p["html"].replace("{PN}", f"{i} / {len(pages)}") for i, p in enumerate(pages, 1))
 doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cars, Poems & Stories — {CHILD}</title><style>{CSS}{WS_CSS}</style></head><body>{html}</body></html>"""

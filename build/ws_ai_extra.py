@@ -169,7 +169,7 @@ def how_to(n_total):
 <div class="card soft" style="--c:#15803d;--s:#dcfce7">🖨️ <b>Printing:</b> print one copy for practice; reprint favourites (letters, numbers, mazes) as many times as you like. Put sheets in a plastic sleeve to reuse with a whiteboard marker.
 <b>Answers</b> for parents are at the back of the book. <span class="ru">Jawabaat kitaab ke aakhir mein hain.</span></div>
 <div class="g3">{"".join(f'<div class="card" style="--c:{c}"><h3>{t}</h3><div style="font-size:11px">{d}</div></div>' for t, d, c in [("⏱️ Keep it short", "10–15 minutes per worksheet. Stop while he is still enjoying it. <span class=ru>Thak jaye to ruk jayein.</span>", "#0369a1"), ("💬 Talk while working", "Ask: “What is this? What sound? How many?” Talking is half the learning.", "#be185d"), ("🌱 No pressure", "Wobbly lines and colouring outside the lines are perfect at age 4. Praise the try!", "#15803d")])}</div>'''
-    return _page("gen", "How to Use the Worksheets", f"{n_total} worksheets — each one ends with a reward strip, and every section ends with a reward chart.", body, "🧭")
+    return _page("gen", "How to Use the Worksheets", f"{n_total} worksheets — each one ends with a reward strip, and every section has its own reward chart and badge.", body, "🧭")
 
 
 def contents(entries):
@@ -209,6 +209,27 @@ def section_chart(sec, items):
     return _page(sec, f"{bname} — Reward Chart", f"Section reward chart for {label}: {len(items)} worksheets.", body, "🏆")
 
 
+def chart_block(sec, items):
+    """Half-page section reward chart (two of these share one page)."""
+    label, c, s, ic, bname, bem = WSEC[sec]
+    cols = 6 if len(items) > 10 else 5
+    tiles = "".join(f'''<div style="background:#fff;border:2px solid {s};border-radius:3mm;padding:1mm .6mm;text-align:center;display:flex;flex-direction:column;justify-content:center">
+<div class="fred" style="font-size:9.5px;color:{c}">WS {it["n"]}</div><div class="fred" style="font-size:11px;line-height:1.1">{it["title"].replace("Letter ", "")}</div><div style="white-space:nowrap">{star("5.6mm") * 3}</div></div>''' for it in items)
+    return f'''<div style="flex:{max(2, -(-len(items) // cols))} 1 0;min-height:0;border:2.5px solid {c};border-radius:5mm;background:{s};padding:2.4mm 3mm;display:flex;flex-direction:column;gap:2mm">
+<div style="display:flex;align-items:center;gap:3mm"><div style="width:17mm;height:17mm;border-radius:50%;border:3px solid {c};outline:2px dashed #64748b;outline-offset:1.2mm;background:#fff;display:grid;place-items:center;flex:none;margin:1.5mm"><span class="em" style="font-size:26px">{bem}</span></div>
+<div style="flex:1"><div class="fred" style="font-size:16px;color:{c}">🏆 {bname} — Reward Chart</div><div style="font-size:11px">{label}: {len(items)} worksheets · colour 3 stars after each one</div></div>
+<div style="font-size:10.5px;text-align:right;line-height:1.7">Total stars {write_line("18mm")}<br>Parent ✔ {write_line("24mm")}</div></div>
+<div style="flex:1;display:grid;grid-template-columns:repeat({cols},1fr);grid-auto-rows:1fr;gap:1.6mm">{tiles}</div>
+<div class="fred" style="font-size:12px;color:#15803d;text-align:center">🎉 Section complete? MashaAllah! Win the <b>{bname}</b> badge — ✂️ cut out the round badge (top-left) and wear it proudly!</div></div>'''
+
+
+def pair_chart(a, items_a, b, items_b):
+    body = f'''<div class="wsi"><div class="act"><span class="em">🏆</span><b>Reward</b></div><div><div class="en">After each worksheet, colour 3 stars for it here. A full section of stars wins that section's badge!</div>
+<div class="ur">Har worksheet ke baad yahan 3 sitare rang karo. Poora section mukammal ho to badge milega!</div></div></div>
+{chart_block(a, items_a)}{chart_block(b, items_b)}'''
+    return _page(b, f"Reward Charts: {WSEC[a][4]} & {WSEC[b][4]}", "Two section reward charts on one page.", body, "🏆")
+
+
 def grand_chart(secs):
     rows = "".join(f'<div style="display:grid;grid-template-columns:auto 1fr auto;gap:4mm;align-items:center;background:{s};border-radius:4mm;padding:1.6mm 4mm">'
                    f'<div style="width:15mm;height:15mm;border-radius:50%;border:3px dashed {c};display:grid;place-items:center;background:#fff"><span class="em" style="font-size:24px">{be}</span></div>'
@@ -235,12 +256,12 @@ def certificate(total):
 
 def answer_pages(reg, per=None):
     items = [r for r in reg if r["answer"]]
-    per = per or -(-len(items) // 4)
+    per = per or -(-len(items) // 3)
     pages = []
     for i in range(0, len(items), per):
         chunk = items[i:i + per]
         rows = "".join(f'<tr><td class="fred" style="color:{WSEC[r["sec"]][1]}">{r["n"]}</td><td><b>{r["title"]}</b></td><td>{r["answer"]}</td></tr>' for r in chunk)
-        body = f'<table style="font-size:9.8px;line-height:1.25"><tr><th style="width:11mm">WS</th><th style="width:52mm">Worksheet</th><th>Answer</th></tr>{rows}</table>' + \
+        body = f'<table style="font-size:9.3px;line-height:1.2"><tr><th style="width:11mm">WS</th><th style="width:52mm">Worksheet</th><th>Answer</th></tr>{rows}</table>' + \
             '<div class="note">Sheets not listed here (drawing, tracing, colouring) have no single right answer — every honest try is correct! ⭐</div>'
         pages.append(_page("gen", f"Answer Key for Parents ({len(pages) + 1})", "Check gently together — then praise the effort!", body, "🔑"))
     return pages

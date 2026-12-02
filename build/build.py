@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 groups = [
     ("routine", "Daily Routine", [S.routine_page(), S.morning_bedtime()]),
-    ("week", "Day-Wise Weekly Homeschool Plan", [S.weekly_table(), S.weekly_table2()] + [S.day_page(d) for d in S.DAYS]),
+    ("week", "Day-Wise Weekly Homeschool Plan", [S.weekly_overview()] + [S.day_page(d) for d in S.DAYS]),
     ("academic", "Academic Learning Pages", [A.alphabet(), A.urdu_alif_bay(), A.tracing(), A.prewriting(), A.numbers(), A.shapes(), A.match_sort(), A.vocab_gk()]),
     ("fun", "Fun Learning Pages", [F.sensory(), F.movement_story(), F.cut_paste(), F.life_skills()]),
     ("islamic", "Islamic Learning Pages", [F.who_is_allah(), F.prophet(), F.magic_words(), F.duas(), F.kalima_surahs(), F.salah_masjid(), F.manners(), F.stories(), F.identity()]),
@@ -21,14 +21,14 @@ groups = [
 ]
 
 front = [S.cover(), S.intro()]
-toc_entries, pn = [("start", "Introduction & About Me", 2)], 4  # cover=1, intro=2, toc=3
+toc_entries, pn = [("start", "Introduction & About Me", 2)], 3  # cover=1, intro=2 (master contents covers the TOC)
 body_pages = []
 for sec, title, pages in groups:
     toc_entries.append((sec, title, pn))
     body_pages += pages
     pn += len(pages)
 
-all_pages = front + [S.toc(toc_entries)] + body_pages
+all_pages = front + body_pages
 html = []
 for i, p in enumerate(all_pages, 1):
     html.append(p["html"].replace("{PN}", f"{i} / {len(all_pages)}"))

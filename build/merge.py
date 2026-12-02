@@ -12,18 +12,18 @@ FRONT = 3  # master cover + 2 contents pages
 
 BOOKS = [
     ("MBZ_Homeschool_Workbook", "Book 1 · Homeschool Roadmap Workbook", "The plan: routine, day-wise weekly plan, learning pages, rewards, parent guide, monthly goals & trackers", "#0f766e", "#ccfbf1", "🗺️", [
-        ("Cover, Introduction & Contents", 1), ("Daily Routine", 4), ("Day-Wise Weekly Plan (Mon–Sun)", 6), ("Academic Learning (ABC, Alif Bay, numbers, shapes…)", 15),
-        ("Fun Learning", 23), ("Islamic Learning", 27), ("AI & Smart Thinking", 36), ("Rewards & Motivation", 40), ("Parent Guide & Materials", 44),
-        ("Monthly Goals (12 months)", 47), ("Progress Tracker", 48), ("Final Summary", 51)]),
-    ("MBZ_Worksheet_Book", "Book 2 · Worksheet Book", "139 solvable worksheets with a reward after every task", "#b45309", "#fef3c7", "✏️", [
-        ("Cover, How to Use & Contents", 1), ("Pencil Power", 4), ("Alphabet Hero (A–Z)", 10), ("Urdu Alif Bay (Alif to Bari Yay, 40 letters)", 40), ("Number Star", 81),
-        ("Shapes, Patterns & Puzzles", 99), ("My World & Me", 110), ("Little Muslim Star (incl. Noorani Qaida)", 121), ("Smart Thinker (AI)", 140),
-        ("Badges, Certificate & Answer Key", 151)]),
+        ("Cover & Introduction", 1), ("Daily Routine", 3), ("Day-Wise Weekly Plan (overview + Mon–Sun)", 5), ("Academic Learning (ABC, Alif Bay, numbers, shapes…)", 13),
+        ("Fun Learning", 21), ("Islamic Learning", 25), ("AI & Smart Thinking", 34), ("Rewards & Motivation", 38), ("Parent Guide & Materials", 42),
+        ("Monthly Goals (12 months)", 45), ("Progress Tracker", 46), ("Final Summary", 49)]),
+    ("MBZ_Worksheet_Book", "Book 2 · Worksheet Book", "131 solvable worksheets with a reward after every task", "#b45309", "#fef3c7", "✏️", [
+        ("Cover & How to Use", 1), ("Pencil Power", 3), ("Alphabet Hero (A–Z) + reward charts", 8), ("Urdu Alif Bay (Alif to Bari Yay, 40 letters)", 38), ("Number Star", 79),
+        ("Shapes, Patterns & Puzzles + reward charts", 94), ("My World & Me", 102), ("Little Muslim Star (incl. Noorani Qaida) + reward charts", 110), ("Smart Thinker (AI)", 128),
+        ("Badges, Certificate & Answer Key", 139)]),
     ("MBZ_Cars_Poems_Stories", "Book 3 · Cars, Poems & Stories", "Car poems, Urdu nazmein, car stories and cut-paste-match activities", "#dc2626", "#fee2e2", "🚗", [
-        ("Cover, How to Use & Contents", 1), ("Poems & Rhymes", 4), ("Car Stories", 13), ("Car Club", 20), ("Cut, Paste & Match", 33), ("Certificate & Answer Key", 45)]),
-    ("MBZ_Talk_Ask_Help", "Book 4 · Talk, Ask & Help", "70 basic questions, home-school story, his questions answered, helper activities", "#7c3aed", "#ede9fe", "💬", [
-        ("Cover & Contents", 1), ("Questions I Can Answer (70 Q&A)", 3), ("My Home School Story + Story Q&A", 11), ("When Muhammad Asks… (answers)", 16),
-        ("Little Helper & Daily Activities", 18), ("Certificate", 22)]),
+        ("Cover & How to Use", 1), ("Poems & Rhymes", 3), ("Car Stories + reward charts", 11), ("Car Club", 18), ("Cut, Paste & Match + reward charts", 29), ("Answer Key", 41)]),
+    ("MBZ_Talk_Ask_Help", "Book 4 · Talk, Ask & Help", "72 basic questions, home-school story, his questions answered, helper activities", "#7c3aed", "#ede9fe", "💬", [
+        ("Cover", 1), ("Questions I Can Answer (72 Q&A) + Champion chart", 2), ("Home School Story + Story Q&A + I CAN", 6), ("When Muhammad Asks… (answers)", 9),
+        ("Little Helper & Daily Activities", 11), ("My Certificates", 14)]),
 ]
 
 
@@ -94,7 +94,11 @@ def main():
 <div class="ru" style="margin-top:1mm">Roz: Book 1 ka din wala page dekhein → Book 2 se 1–2 worksheets → Book 3 se ek nazm/kahani → Book 4 se 5 minute sawal-jawab aur ek ghar ka kaam.</div></div></div>
 <div class="card soft" style="--c:#0f766e;--s:#ccfbf1;font-size:11.5px">🔢 <b>Page numbers:</b> the small number at the <b>top-right corner</b> of every page is the page number of this complete book (1–{total}). The number at the bottom-right is the page number inside each individual book. PDF bookmarks also let you jump to any book, section or page.</div>'''
     c1 = cpage("Contents (1/2)", f"All 4 books in one — {total} pages.", guide + book_block(BOOKS[0]) + book_block(BOOKS[2]))
-    c2 = cpage("Contents (2/2)", "Worksheets and talk-time books.", book_block(BOOKS[1]) + book_block(BOOKS[3]) +
+    b1, b2, b4 = starts[BOOKS[0][0]], starts[BOOKS[1][0]], starts[BOOKS[3][0]]
+    extra = f'''<div class="g2"><div class="card" style="--c:#6d28d9"><h3>🤖 Where is the AI learning?</h3><div style="font-size:11.5px;line-height:1.5">
+Parent & teaching pages: <b>pages {b1 + 33}–{b1 + 36}</b><br>10 “Smart Thinker” worksheets + chart: <b>pages {b2 + 127}–{b2 + 137}</b><br>AI questions & answers: <b>page {b4 + 4}</b></div></div>
+<div class="card" style="--c:#7c3aed"><h3>🗣️ Using Book 4 every day</h3><div style="font-size:11.5px;line-height:1.5">5-minute <b>Question Time</b> at breakfast or in the car · read the <b>home-school story</b> in week 1 · keep the <b>“why?” answers</b> handy · <b>1 helper job + 1 outdoor activity</b> daily.</div></div></div>'''
+    c2 = cpage("Contents (2/2)", "Worksheets and talk-time books.", book_block(BOOKS[1]) + book_block(BOOKS[3]) + extra +
                '<div class="speech center" style="--c:#0f766e;font-size:15px">“A little every day, with play and love, with Allah at the centre.” 💚</div>')
     front_pages = [cover, c1, c2]
     assert len(front_pages) == FRONT

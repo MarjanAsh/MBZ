@@ -272,12 +272,6 @@ def car_sheets():
     out.append(ws("car", "Car Park: Count & Park", ["count", "cut"], "Each car has dots. Count them! Cut out the car and paste it in the parking bay with that number.",
                   "Har gaari par dots hain. Gino! Gaari kaat kar usi number wali parking mein chipkao.", body, "Counting 1–6, number matching",
                   answer="Cars with " + ", ".join(f"{k} dots → P{k}" for k in sorted(cars))))
-    # patterns
-    pats = [("🚗🚌🚗🚌🚗🚌", "🚗🚌", "AB"), ("🚲🚲🚕🚲🚲🚕", "🚲🚲", "AAB"), ("🚑🚒🚓🚑🚒🚓", "🚑🚒", "ABC"), ("🔴🟢🔴🟢🔴🟢", "🔴🟢", "AB")]
-    rows = "".join(f'<div class="crow" style="flex:1"><span class="pill">{k}</span>{E(p, 32, "letter-spacing:3px")}<span style="flex:1"></span><div class="nbox" style="width:18mm;height:18mm;border-style:dashed"></div><div class="nbox" style="width:18mm;height:18mm;border-style:dashed"></div></div>' for p, a, k in pats)
-    body = part(1, "Say the pattern: “car, bus, car, bus…”. Draw what comes next", "Pattern bolo aur agla banao") + f'<div style="flex:1;display:flex;flex-direction:column;gap:3mm">{rows}</div>'
-    out.append(ws("car", "Vehicle Patterns", ["say", "draw"], "Read each traffic pattern aloud. What comes next? Draw (or write the first letter of) the next two.",
-                  "Har pattern zor se parho. Agla kya aayega? Agli do cheezein banao.", body, "Patterns AB, AAB, ABC", answer=" · ".join(a for _, a, _ in pats)))
     # maze
     body = part(1, "Drive to Nani's house! Draw a line along the road", "Nani ke ghar tak rasta banao") + \
         f'<div style="flex:1;min-height:0;display:flex;justify-content:center;background:#fff;border-radius:4mm;padding:2mm">{maze(77, 7, 7, "🚗", "🏡")}</div>' + \
@@ -295,20 +289,22 @@ def car_sheets():
     out.append(ws("car", "Small, Bigger, Biggest", ["order", "write"], "Look at the size of each vehicle. Number them from smallest (1) to biggest (3).",
                   "Har gaari ka size dekho. Sab se chhoti 1, darmiyani 2, sab se bari 3.", body, "Comparing size, ordering",
                   answer=" | ".join(f"row {i + 1}: {r[1]}" for i, r in enumerate(rs))))
-    # shadows
-    items = [("🚗", "car"), ("🚌", "bus"), ("🚲", "bicycle"), ("🚁", "helicopter"), ("🚜", "tractor"), ("🚀", "rocket")]
+    # shadows (vehicles + animals — replaces the separate animal-shadow sheet)
+    items = [("🚗", "car"), ("🚁", "helicopter"), ("🚜", "tractor"), ("🐘", "elephant"), ("🦒", "giraffe"), ("🐫", "camel")]
     left = items
     right = [(f'<span class="em" style="font-size:42px;filter:brightness(0);opacity:.85">{e}</span>', "?") for e, _ in shuf(items, 21)]
-    body = part(1, "Draw a line from each vehicle to its shadow", "Har gaari ko us ke saaye se milao") + match_cols(left, right, 42)
-    out.append(ws("car", "Vehicle Shadows", ["match"], "Look carefully at each shape. Which shadow belongs to which vehicle?",
-                  "Ghaur se dekho. Kaunsa saaya kis gaari ka hai?", body, "Visual matching", answer="Each vehicle to its own shadow"))
-    # road safety
+    body = part(1, "Draw a line from each picture to its shadow", "Har tasveer ko us ke saaye se milao") + match_cols(left, right, 42)
+    out.append(ws("car", "Vehicle & Animal Shadows", ["match"], "Look carefully at each shape. Which shadow belongs to which vehicle or animal?",
+                  "Ghaur se dekho. Kaunsa saaya kis gaari ya janwar ka hai?", body, "Visual matching", answer="Each picture to its own shadow"))
+    # safety (road + home — replaces the separate home-safety sheet)
     items = [("💺", "Wearing my seat belt"), ("🙋", "Head out of the car window"), ("🤝", "Holding hands to cross the road"), ("⚽", "Playing football on the road"),
-             ("👀", "Looking left and right before crossing"), ("🏃", "Running across when a car is coming"), ("🚦", "Waiting for the green man"), ("⛑️", "Wearing a helmet on my bike")]
-    body = part(1, "Is it SAFE? Tick ✔ or ✖", "Mehfooz hai ya nahi?") + yes_no(items, 2, 40)
-    out.append(ws("car", "Road Safety Star", ["tick", "say"], "Listen to each one. Is it a safe thing to do on the road or in the car? Tick ✔ or ✖.",
-                  "Har aik suno. Sarak par ya gaari mein yeh mehfooz hai? ✔ ya ✖ lagao.", body, "Road safety",
-                  answer="✔ seat belt, ✖ head out, ✔ hold hands, ✖ football on road, ✔ look left-right, ✖ running, ✔ wait, ✔ helmet"))
+             ("👀", "Looking left and right before crossing"), ("⛑️", "Wearing a helmet on my bike"), ("🔥", "Touching the hot stove"), ("🔪", "Playing with a knife"),
+             ("💊", "Eating medicine like sweets"), ("🔌", "Poking the plug socket")]
+    body = part(1, "Is it SAFE? Tick ✔ or ✖", "Mehfooz hai ya nahi?") + yes_no(items, 2, 38) + \
+        '<div class="note center">Emergency in Pakistan: Police <b>15</b> · Rescue <b>1122</b> — and learn Abbu & Ammi’s phone number! 📞</div>'
+    out.append(ws("car", "Safe or Not Safe? (Road & Home)", ["tick", "say"], "Listen to each one. Is it safe on the road, in the car or at home? Tick ✔ or ✖.",
+                  "Har aik suno. Sarak, gaari ya ghar mein yeh mehfooz hai? ✔ ya ✖ lagao.", body, "Road & home safety",
+                  answer="✔ seat belt, ✖ head out, ✔ hold hands, ✖ football on road, ✔ look left-right, ✔ helmet, ✖ stove, ✖ knife, ✖ medicine, ✖ socket"))
     # dream car
     body = part(1, "Design your dream car! Colour it, add stripes, stars, a driver and a name", "Apni khwabon ki gaari banao!") + \
         f'<div style="flex:1;min-height:0;display:flex;align-items:center;background:#fff;border-radius:4mm;padding:3mm">{car_svg("100%", "105mm")}</div>' + \
@@ -429,7 +425,7 @@ def how_to(total):
     body = f'''<div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm">{cards}</div>{TRAVEL_DUA.replace("var(--s)", "#e0f2fe").replace("var(--c)", "#0369a1")}
 <div class="card" style="--c:#7c3aed"><h3>🗓️ Fit it into the week</h3><table style="font-size:12px"><tr><th>Day</th><th>From this book</th></tr>{"".join(f"<tr><td><b>{d}</b></td><td>{w}</td></tr>" for d, w in [("Mon", "1 poem + its activity"), ("Tue", "1 Car Club sheet"), ("Wed", "1 Cut, Paste & Match sheet"), ("Thu", "1 poem + its activity"), ("Fri", "1 story + story activity"), ("Sat", "Car Club fun sheet (maze, dream car)"), ("Sun", "Re-read a favourite story · no worksheet needed")])}</table></div>
 <div class="speech center" style="--c:#dc2626;font-size:15px">“Beep beep! Let’s go learning, {CHILD}! Bismillah!” 🚗💨</div>'''
-    return _fpage("car", "How to Use This Book", f"{total} activities — every one ends with a reward strip; every section ends with a reward chart and badge.", body, "🧭")
+    return _fpage("car", "How to Use This Book", f"{total} activities — every one ends with a reward strip; every section has a reward chart and badge.", body, "🧭")
 
 
 def certificate(total):

@@ -350,7 +350,7 @@ def cover():
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;padding:9mm 16mm 0;position:relative">{tiles_}</div>
 <div style="margin:8mm 16mm 0;background:#fff;border:2.5px dashed #7c3aed;border-radius:6mm;padding:4mm 6mm;position:relative;font-size:13px;line-height:1.7">
 <div class="fred" style="font-size:15px;color:#7c3aed">Inside this book</div>
-❓ 70 basic questions with answers · 📖 a read-aloud story about home school · 💬 story questions & answers<br>🤔 answers to “why?” questions · 🧹 indoor & outdoor helper jobs · 📅 weekly plan, charts & certificate</div>
+❓ 72 basic questions with answers · 📖 a read-aloud story about home school · 💬 story questions & answers<br>🤔 answers to “why?” questions · 🧹 indoor & outdoor helper jobs · 📅 weekly plan, charts & certificate</div>
 <div class="center fred" style="position:absolute;bottom:12mm;left:0;right:0;font-size:15px;color:#7c3aed">“I can learn. I can ask. I can help. — MashaAllah!” ⭐</div></section>'''}
 
 
@@ -374,3 +374,96 @@ def certificate():
 <div class="em" style="font-size:30px;letter-spacing:3mm">❓📖🤔🧹</div><div class="ar" style="font-size:26px;color:#15803d">مَا شَاءَ اللَّهُ · بَارَكَ اللَّهُ فِيكَ</div>
 <div style="display:flex;justify-content:space-around;width:100%;margin-top:6mm;font-size:13px"><div>Date<br>{write_line("44mm")}</div><div>Ammi<br>{write_line("44mm")}</div><div>Abbu<br>{write_line("44mm")}</div></div></div>'''
     return tpage("start", "Certificate", "Print, sign and frame it!", body, "🎓")
+
+
+# ================================================================ COMPACT LAYOUTS (2 things per page, used by the final collection)
+def qa_block(i, title, icon, rows, note=""):
+    trs = "".join(f'''<tr><td class="fred" style="color:var(--c);text-align:center;vertical-align:middle;padding:.9mm 1mm">{n}</td>
+<td style="vertical-align:middle;padding:.7mm 2mm;line-height:1.25"><b style="font-size:12px">{e} {q}</b> <span class="ru" style="font-size:9.5px">· {u}</span></td>
+<td style="vertical-align:middle;font-size:11px;color:#14532d;padding:.7mm 2mm;line-height:1.25">{a}</td><td class="center" style="vertical-align:middle;padding:.7mm 1mm"><span class="box"></span></td></tr>''' for n, (e, q, u, a) in enumerate(rows, 1))
+    nt = f'<div class="note" style="margin:.6mm 0 0 1mm">💡 {note}</div>' if note else ""
+    return f'''<div style="flex:{len(rows)} 1 0;min-height:0;display:flex;flex-direction:column">
+<div class="fred" style="font-size:15px;color:var(--c);display:flex;align-items:center;gap:2mm;margin-bottom:1mm"><span class="em" style="font-size:22px">{icon}</span>{i}. {title}</div>
+<table style="font-size:11.5px;flex:1"><tr><th style="width:7mm">#</th><th style="width:78mm">Question <span style="font-weight:400">(Sawal)</span></th><th>Answer <span style="font-weight:400">(Jawab)</span></th><th class="center" style="width:11mm">✔</th></tr>{trs}</table>{nt}</div>'''
+
+
+def qa_pair_pages():
+    g = [(i, t, ic, n, r) for i, (t, ic, n, r) in enumerate(QA, 1)]
+    intro = ('<div class="wsi" style="padding:1.4mm 3mm"><div class="act" style="height:11mm"><span class="em">🗣️</span><b>Ask</b></div><div><div class="en" style="font-size:13.5px">Ask one question at a time; let him answer in a full sentence. Tick ✔ when he answers by himself.</div>'
+             '<div class="ur" style="font-size:11px">Aik waqt mein aik sawal. Poore jumle mein jawab. Khud jawab de to ✔.</div></div></div>')
+    pages = []
+    for a, b in [(0, 1), (2, 3), (4, 5)]:
+        A, B = g[a], g[b]
+        body = (intro if a == 0 else "") + qa_block(A[0], A[1], A[2], A[4], A[3]) + qa_block(B[0], B[1], B[2], B[4], B[3]) + mini_reward()
+        pages.append(tpage("qa", f"Questions {A[0]} & {B[0]}: {A[1]} · {B[1]}", "Basic questions every 4-year-old should know — with answers for Ammi & Abbu.", body, A[2]))
+    last = g[6]
+    rows = "".join(f'<tr><td style="vertical-align:middle;padding:.8mm 2mm"><span class="em" style="font-size:17px">{ic}</span> <b style="font-size:12px">{t}</b></td><td class="center" style="vertical-align:middle">{len(r)}</td>'
+                   + "".join(f'<td class="center" style="vertical-align:middle;padding:.6mm">{star("7mm")}</td>' for _ in range(4)) + '</tr>' for t, ic, _, r in QA)
+    chart = f'''<div style="border:2.5px solid var(--c);border-radius:5mm;background:var(--s);padding:2mm 3mm;display:flex;flex-direction:column;gap:1.5mm">
+<div style="display:flex;align-items:center;gap:3mm"><div style="width:16mm;height:16mm;border-radius:50%;border:3px solid var(--c);outline:2px dashed #64748b;outline-offset:1.2mm;background:#fff;display:grid;place-items:center;flex:none;margin:1.5mm"><span class="em" style="font-size:26px">❓</span></div>
+<div style="flex:1"><div class="fred" style="font-size:16px;color:var(--c)">🏆 Question Champion Chart</div><div style="font-size:11px">Play “Question Time” 5 minutes a day. Colour a star each week he knows most answers in a group. All stars = cut out the badge!</div></div></div>
+<table style="font-size:11.5px"><tr><th>Question group</th><th class="center" style="width:12mm">Qs</th><th class="center">Week 1</th><th class="center">Week 2</th><th class="center">Week 3</th><th class="center">Week 4</th></tr>{rows}</table>
+<div style="font-size:11px">🎲 <b>Question dice</b>: roll and ask from that group · 🎤 <b>TV interview</b> with a spoon microphone · 🔁 <b>Swap</b>: he asks YOU!</div></div>'''
+    pages.append(tpage("qa", f"Questions {last[0]}: {last[1]} + Champion Chart", "AI & feelings questions, plus the weekly Question Champion chart.", qa_block(last[0], last[1], last[2], last[4], last[3]) + chart, last[2]))
+    return pages
+
+
+def story_pages_compact():
+    out = []
+    for k in range(2):
+        cells = "".join(f'''<div class="tile" style="justify-content:flex-start;align-items:stretch;padding:2.4mm 3.5mm;gap:1.2mm">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="part"><span class="n">{k * 6 + i}</span></span><span class="em" style="font-size:36px;letter-spacing:2px">{e}</span></div>
+<div class="fred" style="font-size:15.5px;line-height:1.38;font-weight:500">{t}</div></div>''' for i, (e, t) in enumerate(STORY[k * 6:k * 6 + 6], 1))
+        top = ('<div class="wsi" style="padding:1.4mm 3mm"><div class="act" style="height:11mm"><span class="em">👂</span><b>Listen</b></div><div><div class="en" style="font-size:13.5px">Read slowly with happy voices. Let Muhammad hold a toy car and “drive” at each stop. Pause and ask: “What happens next?”</div>'
+               '<div class="ur" style="font-size:11px">Aahista aur khush awaaz mein parhein; har stop par gaari “chalayein”.</div></div></div>') if k == 0 else ""
+        end = ""
+        if k == 1:
+            end = ('<div class="tile" style="flex-direction:row;gap:4mm;background:linear-gradient(90deg,#ede9fe,#fff);border-color:var(--c);padding:2mm 4mm">' + E("🌟", 34) +
+                   '<div><div class="fred" style="font-size:14px;color:var(--c)">The message of the story</div><div class="fred" style="font-size:14px;font-weight:500">“My home is my school. Ammi and Abbu are my teachers. Allah helps me learn. Mistakes help me grow. <b>I can do it!</b>”</div></div></div>'
+                   + mini_reward("I listened to the whole story! ⭐"))
+        body = top + f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2.6mm">{cells}</div>' + end
+        out.append(tpage("story", f"Muhammad's Home School Adventure ({k + 1}/2)", "A read-aloud story to make Muhammad feel proud and confident about learning at home.", body, "📖"))
+    return out
+
+
+def talk_and_ican():
+    trs = "".join(f'<tr><td class="fred" style="color:var(--c);text-align:center;vertical-align:middle;padding:.8mm">{i}</td><td style="vertical-align:middle;padding:.8mm 2mm"><b style="font-size:12px">{q}</b></td><td style="vertical-align:middle;font-size:11.4px;color:#14532d;padding:.8mm 2mm">{a}</td><td class="center" style="vertical-align:middle"><span class="box"></span></td></tr>' for i, (q, a) in enumerate(STORY_QA, 1))
+    aff = [("☝️", "Allah made me and Allah helps me learn."), ("🏠", "My home is my school."), ("💪", "I can try again."), ("🌱", "Mistakes help my brain grow."),
+           ("🙋", "I can ask questions."), ("🤝", "I can help my family."), ("🚗", "I am the driver of my learning car!"), ("⭐", "I am a confident little learner!")]
+    cells = "".join(f'<div class="tile" style="flex-direction:row;gap:2.4mm;justify-content:flex-start;padding:1.4mm 3mm">{E(e, 24)}<div class="fred" style="font-size:13.5px;font-weight:500">“{t}”</div><span class="box" style="margin-left:auto"></span></div>' for e, t in aff)
+    body = (part(1, "Story talk — ask after the story (any sensible answer is fine!)", "Kahani ke baad yeh sawal poochein") +
+            f'<table style="font-size:11.5px"><tr><th style="width:7mm">#</th><th style="width:70mm">Question</th><th>Answer</th><th class="center" style="width:10mm">✔</th></tr>{trs}</table>' +
+            part(2, "I CAN! — say 3 sentences in front of the mirror every morning", "Har subah aaine ke saamne 3 jumle") +
+            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.8mm">{cells}</div>' +
+            '<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:3mm">'
+            '<div class="tile" style="align-items:flex-start;padding:1.6mm 3.5mm"><div class="fred" style="color:var(--c)">👩‍🏫 Confidence tips</div><div style="font-size:11px">Praise <b>effort</b> (“You kept trying!”) · give small choices · let him teach you · show his work on a “gallery wall” · never compare with other children.</div></div>'
+            '<div class="tile" style="padding:1.6mm 3mm"><div class="fred" style="color:var(--c)">🤲 Dua for learning</div><div class="ar" style="font-size:21px">رَبِّ زِدْنِي عِلْمًا</div><div style="font-size:10.5px"><i>Rabbi zidni ‘ilma</i> (20:114)</div></div></div>'
+            + mini_reward("Super listener & confident learner! ⭐"))
+    return tpage("story", "Story Talk & “I CAN!” Confidence", "Questions about the story with answers, plus daily confidence sentences.", body, "💬")
+
+
+def play_in_out_page():
+    def tl(items, cols=3):
+        return f'<div style="flex:1;display:grid;grid-template-columns:repeat({cols},1fr);grid-auto-rows:1fr;gap:1.8mm">' + "".join(
+            f'<div class="tile" style="flex-direction:row;gap:2mm;justify-content:flex-start;align-items:center;padding:1.2mm 2.4mm">{E(e, 22)}<div style="flex:1"><div class="fred" style="font-size:12px;color:var(--c)">{t}</div><div style="font-size:10px;line-height:1.25">{d}</div></div><span class="box" style="width:4.5mm;height:4.5mm"></span></div>'
+            for e, t, d in items) + "</div>"
+    body = ('<div class="wsi" style="padding:1.4mm 3mm"><div class="act" style="height:11mm"><span class="em">🌳</span><b>Go out</b></div><div><div class="en" style="font-size:13.5px">Aim for at least 1 hour outside every day. Leaving home dua: “Bismillahi tawakkaltu ‘alallah”. On hot or rainy days, pick indoor games.</div>'
+            '<div class="ur" style="font-size:11px">Roz kam az kam 1 ghanta bahar; garmi ya barish mein andar ke khel.</div></div></div>'
+            + part(1, "Indoor play & learning", "Andar ke khel") + tl(INDOOR_PLAY)
+            + part(2, "Outdoor activities & helping", "Bahar ki activities aur madad") + tl([(e, t, d) for e, t, d in OUTDOOR])
+            + mini_reward("I played, helped and learned! 🌞"))
+    return tpage("help", "Indoor Play & Outdoor Activities", "Fun things to do inside, and fresh-air activities and helping outside.", body, "🌳")
+
+
+def certificates_page():
+    def cert(color, bg, icons, title, name_line, text):
+        return f'''<div style="flex:1;border:5px double {color};border-radius:7mm;background:{bg};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2mm;padding:4mm 8mm">
+<div class="em" style="font-size:34px">{icons}</div><div class="fred" style="font-size:28px;color:{color}">{title}</div>
+<div style="font-size:13px">This certificate is proudly presented to</div><div class="fred" style="font-size:32px;color:#111">{name_line}</div>
+<div style="font-size:13px;max-width:150mm">{text}</div><div class="ar" style="font-size:22px;color:#15803d">مَا شَاءَ اللَّهُ · بَارَكَ اللَّهُ فِيكَ</div>
+<div style="display:flex;justify-content:space-around;width:100%;font-size:12px"><div>Date {write_line("34mm")}</div><div>Ammi {write_line("34mm")}</div><div>Abbu {write_line("34mm")}</div></div></div>'''
+    body = (cert("#b91c1c", "linear-gradient(#fff,#fee2e2)", "🏆 🚗 ⭐", "Super Driver Certificate", CHILD,
+                 "for finishing the <b>Cars, Poems &amp; Stories</b> activities — poems sung, stories heard, cars counted and shapes pasted!") +
+            cert("#5b21b6", "linear-gradient(#fff,#ede9fe)", "🏆 🧒 ⭐", "Confident Little Learner", CHILD,
+                 "for answering questions bravely, listening to stories, asking great questions and being a <b>wonderful helper</b> at home!"))
+    return tpage("start", "My Certificates", "Two certificates — print, sign and frame them!", body, "🎓")

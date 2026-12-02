@@ -19,17 +19,20 @@ total = len(REG)
 counts = [(WSEC[k], len(section_pages[k])) for k in ORDER]
 
 front = [X.cover(counts), X.how_to(total)]
-body, toc, pn = [], [], len(front) + 2  # +1 contents page, then first body page
+PAIRS = {"abc": "pre", "think": "num", "isl": "world"}   # these charts share a page with the previous section's chart
+body = []
 for k in ORDER:
     items = [r for r in REG if r["sec"] == k]
-    lab, c, s, ic, _, _ = WSEC[k]
-    toc.append(((lab, c, s, ic), DESC[k], f'WS {items[0]["n"]}–{items[-1]["n"]}', pn))
-    body += section_pages[k] + [X.section_chart(k, items)]
-    pn += len(section_pages[k]) + 1
+    body += section_pages[k]
+    if k in PAIRS.values():
+        continue
+    if k in PAIRS:
+        a = PAIRS[k]
+        body.append(X.pair_chart(a, [r for r in REG if r["sec"] == a], k, items))
+    else:
+        body.append(X.section_chart(k, items))
 end = [X.grand_chart(counts), X.certificate(total)] + X.answer_pages(REG)
-toc.append((("Badges, Certificate & Answer Key", "#b45309", "#fef3c7", "🏆"), "Grand reward chart, certificate of completion, answers for parents", "", pn))
-
-pages = front + [X.contents(toc)] + body + end
+pages = front + body + end
 html = "".join(p["html"].replace("{PN}", f"{i} / {len(pages)}") for i, p in enumerate(pages, 1))
 doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Worksheet Book — {CHILD}</title><style>{CSS}{WS_CSS}</style></head><body>{html}</body></html>"""

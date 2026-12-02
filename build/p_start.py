@@ -57,7 +57,7 @@ def intro():
 </div></div>
 <div class="card k-purple"><h3>📖 How to use this book</h3>
 <div class="g2" style="font-size:11px">
-{ul(["<b>Daily Routine</b>: your timetable for every day + morning & bedtime charts.","<b>Weekly Plan</b>: a 2-page overview + one page for each day, Monday to Sunday.","<b>Learning pages</b>: Academic, Fun, Islamic and AI pages. Use them in the sessions the weekly plan points to.","Each learning page has: purpose · what he learns · parent steps · fun ideas · practice · worksheet ideas · review · progress check."])}
+{ul(["<b>Daily Routine</b>: your timetable for every day + morning & bedtime charts.","<b>Weekly Plan</b>: a 1-page overview + one page for each day, Monday to Sunday.","<b>Learning pages</b>: Academic, Fun, Islamic and AI pages. Use them in the sessions the weekly plan points to.","Each learning page has: purpose · what he learns · parent steps · fun ideas · practice · worksheet ideas · review · progress check."])}
 {ul(["<b>Rewards</b>: print the star chart and habit tracker every week and stick them on the fridge.","<b>Monthly Goals</b>: a 12-month roadmap — check it on the first day of every month.","<b>Progress Tracker</b>: fill once a week (5 minutes) and once a month.","Print pages you want to reuse (charts, trackers, tracing) several times. 🖨️"])}
 </div></div>
 <div class="speech center" style="--c:#0f766e">“Well done {CHILD}! Every day you learn something new — MashaAllah!” 🌟</div>
@@ -273,6 +273,31 @@ def weekly_table2():
 <div class="g3">{card("🔁 Revision rhythm", "Daily 10-min game · Friday weekly revision · Saturday fun review · last week of month = big review.", "green")}{card("🎒 Prepare on Sunday night", "Letter & number cards · dua card · story book · sensory tray · print day page & star chart.", "blue")}{card("😊 Flexible days", "Tired or unwell? Do Islamic circle + story + play only. Missed days are okay — just continue.", "pink")}</div>'''
     return page("week", "Day-Wise Weekly Plan (2): Fri–Sun & Timetable", "Finish the week with Jumu'ah joy, a fun revision day and a calm family day.", body,
                 "Day colour tags; wall-timetable look", "Plan table for Fri–Sun, 6×7 timetable grid, 3 tip cards", "📅")
+
+
+def weekly_overview():
+    """One-page week overview (the full details for each day are on the 7 day pages that follow)."""
+    slots = [("Islamic circle", "🕌", ["Allah made me", "Allah's world", "Masjid shapes", "Kindness ﷺ", "Jumu'ah", "Dua outing", "Prophet story"]),
+             ("Session 1 · English", "🔤", ["New letter", "Sound hunt", "Tracing", "Family words", "Revision", "Library", "—"]),
+             ("Session 2 · Maths", "🔢", ["Count 1–5", "Sort colours", "Shapes", "Count to 10", "Revision", "Kitchen maths", "Count stars"]),
+             ("Hands-on / Art", "🎨", ["Hand-print", "Leaf collage", "Shape masjid", "Thank-you card", "Prayer mat", "Free art", "Story drawing"]),
+             ("Movement", "🤸", ["Simon says", "Grow like a tree", "Shape hop", "Helper race", "Salah positions", "Park", "Family walk"]),
+             ("Thinking / AI", "🤖", ["Brains & machines", "Sort like a computer", "Patterns", "Helpful machines", "Humans vs robots", "Robot chef", "Screen-free"])]
+    head = "".join(f"<th class='center'>{d['e']} {d['day'][:3]}</th>" for d in DAYS)
+    rows = "".join(f"<tr><td><b>{e} {n}</b></td>" + "".join(f"<td class='center' style='height:11mm;vertical-align:middle'>{x}</td>" for x in xs) + "</tr>" for n, e, xs in slots)
+    themes = "".join(f'''<div style="background:{d["color"]}18;border:2px solid {d["color"]};border-radius:3.5mm;padding:1.6mm 1mm;text-align:center">
+<div class="em" style="font-size:24px">{d["e"]}</div><div class="fred" style="font-size:12px;color:{d["color"]}">{d["day"]}</div><div class="ru" style="font-size:9px">{d["ur"]}</div>
+<div style="font-size:10px;font-weight:700;margin-top:.8mm;line-height:1.2">{d["theme"]}</div></div>''' for d in DAYS)
+    body = f'''
+<div class="card soft" style="padding:2mm 3mm"><b>How it works:</b> this is a <b>repeating weekly template</b>. Each week, pick a new <b>Letter of the Week</b>, <b>Number of the Week</b>, <b>Dua of the Week</b> and <b>Shape/Colour</b> from the Monthly Goals page and plug them into the same plan. Full details for each day are on the <b>7 day pages</b> that follow.
+<span class="ru">Har hafte naya harf, naya number aur nayi dua — plan wahi rehta hai.</span>
+<div class="g4" style="margin-top:2mm">{"".join(f'<div style="background:#fff;border:2px dashed #ea580c;border-radius:3mm;padding:1.5mm 2mm"><b>{k}</b><div class="line" style="height:5mm"></div></div>' for k in ["🔤 Letter of the week","🔢 Number of the week","🤲 Dua of the week","🔷 Shape / colour"])}</div></div>
+<div class="card k-orange"><h3>🌈 Themes of the week</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1.6mm">{themes}</div></div>
+<div class="card k-orange"><h3>🗓️ Weekly Timetable at a Glance <span class="note" style="font-weight:400">— stick this on the wall</span></h3><table style="font-size:10.5px"><tr><th>Block</th>{head}</tr>{rows}</table></div>
+<div class="g3">{card("🔁 Revision rhythm", "Daily 10-min game · Friday weekly revision · Saturday fun review · last week of month = big review.", "green")}{card("🎒 Prepare on Sunday night", "Letter & number cards · dua card · story book · sensory tray · print day page & star chart.", "blue")}{card("😊 Flexible days", "Tired or unwell? Do Islamic circle + story + play only. Missed days are okay — just continue.", "pink")}</div>
+<div class="card k-orange grow" style="display:flex;flex-direction:column"><h3>📝 This week's notes, special events & visits</h3><div class="filler" style="margin:0"><span></span></div></div>'''
+    return page("week", "Day-Wise Weekly Plan (Overview)", "The whole week at a glance — themes, timetable and the 'of the week' choices. Each day has its own page next.", body,
+                "Day colour tags with small emojis", "Of-the-week boxes, 7 theme tiles, 6×7 wall timetable, 3 tip cards, notes", "📅")
 
 
 def day_page(d):

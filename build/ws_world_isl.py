@@ -103,6 +103,25 @@ def first_then_ws():
               answer=" | ".join(f"row {i+1}: {a}" for i, a in enumerate(ans)))
 
 
+def order_ws():
+    """Washing hands + life sequences on one page (was two pages)."""
+    steps = [("💧", "Wet hands"), ("🧼", "Soap"), ("👐", "Scrub 20 sec"), ("🚿", "Rinse"), ("🧻", "Dry")]
+    order = shuf(steps, 12)
+    seqs = [[("🌰", "seed"), ("🌱", "sprout"), ("🌻", "flower")], [("🥚", "egg"), ("🐣", "chick"), ("🐔", "hen")]]
+    rows, ans = "", []
+    for i, sq in enumerate(seqs):
+        o = shuf(sq, i + 21)
+        ans.append(", ".join(str(sq.index(x) + 1) for x in o))
+        rows += f'<div style="flex:1">{order_cards(o, 3, 50)}</div>'
+    body = part(1, "Washing my hands: write 1 to 5 in the right order", "Haath dhone ki tarteeb — 1 se 5") + order_cards(order, 5, 50) + \
+        '<div class="note center">🧼 Cleanliness is half of faith (Muslim). Wash before eating, after the toilet and after playing — sing “Alhamdulillah” 3 times while you scrub!</div>' + \
+        part(2, "What happens first? Write 1 (first), 2 (then), 3 (last)", "Pehle, phir, aakhir mein") + f'<div style="flex:1;display:flex;flex-direction:column;gap:3mm">{rows}</div>' + \
+        '<div class="note center">Now tell the story: <b>“First… then… last…”</b> 🗣️ SubhanAllah — Allah makes seeds grow and chicks hatch!</div>'
+    return ws("world", "First, Then, Last", ["order", "write", "say"], "Put each row in order. Write the numbers in the boxes, then tell the story with “first, then, last”.",
+              "Har qatar ko tarteeb do. Dabbon mein number likho, phir “pehle, phir, aakhir” se kahani sunao.", body, "Sequencing, hygiene, life cycles",
+              answer="Hands: " + ", ".join(str(steps.index(s) + 1) for s in order) + " (left→right) | seed row: " + ans[0] + " | egg row: " + ans[1])
+
+
 def safety_ws():
     items = [("🔥", "Touching the hot stove"), ("🚸", "Holding hands to cross the road"), ("🔪", "Playing with a knife"), ("🚲", "Wearing a helmet on my cycle"),
              ("💊", "Eating medicine like sweets"), ("📞", "Knowing Ammi & Abbu's names"), ("🏊", "Swimming only with a grown-up"), ("🔌", "Poking the plug socket")]
@@ -113,7 +132,7 @@ def safety_ws():
 
 
 def world_sheets():
-    return [senses_ws(), family_ws(), fruit_veg_ws(), helpers_ws(), weather_ws(), feelings_ws(), healthy_ws(), handwash_ws(), first_then_ws(), safety_ws()]
+    return [senses_ws(), family_ws(), fruit_veg_ws(), helpers_ws(), weather_ws(), feelings_ws(), healthy_ws(), order_ws()]
 
 
 # ================================================================ LITTLE MUSLIM STAR
@@ -330,5 +349,5 @@ def qaida_ws():
 
 
 def isl_sheets():
-    return [allah_made_ws(), thankful_ws(), arabic_trace_ws(), qaida_ws(), magic_words_ws(), dua_cards_ws(), wudu_ws(), salah_pos_ws(), rakats_ws(), masjid_colour_ws(),
+    return [allah_made_ws(), thankful_ws(), arabic_trace_ws(), qaida_ws(), magic_words_ws(), dua_cards_ws(), wudu_ws(), salah_pos_ws(), rakats_ws(),
             masjid_manners_ws(), good_deeds_ws(), ark_ws(), yunus_ws(), ant_maze_ws(), dog_maze_ws(), identity_ws(), ikhlas_ws()]

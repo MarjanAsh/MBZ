@@ -37,16 +37,16 @@ def number_ws(n):
               tip="Touch each object as you count it aloud.")
 
 
-def teens_ws(start):
+def teens_ws():
     rows = ""
-    for k in range(start, start + 5):
-        rows += f'<div class="crow" style="justify-content:center;gap:4mm">{big_ten_frame(10, 7.5)}{E("➕", 20)}{big_ten_frame(k - 10, 7.5)}<span class="fred" style="font-size:26px">=</span><div class="nbox" style="width:20mm;height:16mm"></div></div>'
+    for k in range(11, 21):
+        rows += f'<div class="crow" style="justify-content:center;gap:3mm;padding:1mm 3mm"><span class="fred" style="font-size:13px;color:#94a3b8;width:6mm">{k - 10}.</span>{big_ten_frame(10, 6)}{E("➕", 16)}{big_ten_frame(k - 10, 6)}<span class="fred" style="font-size:22px">=</span><div class="nbox" style="width:18mm;height:12mm"></div></div>'
     body = part(1, "Count all the dots. Write the number in the box", "Saare dots gino aur number likho") + \
-        f'<div style="flex:1;display:flex;flex-direction:column;justify-content:space-around">{rows}</div>' + \
+        f'<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:1.2mm">{rows}</div>' + \
         f'<div class="note center">💡 A full ten-frame is <b>10</b>. Then count on: 11, 12, 13… <span class="ru">(Poora frame = 10, phir aage gino)</span></div>'
-    return ws("num", f"Count & Write {start}–{start + 4}", ["count", "write"], "Each full frame is 10. Count the extra dots and write the total number.",
+    return ws("num", "Count & Write 11–20", ["count", "write"], "Each full frame is 10. Count the extra dots and write the total number.",
               "Har poora frame 10 hai. Baqi dots gino aur kul number likho.", body, "Numbers 11–20 with ten-frames",
-              answer=", ".join(str(k) for k in range(start, start + 5)), tip="Point: “Ten… eleven, twelve!”")
+              answer=", ".join(str(k) for k in range(11, 21)), tip="Do 5 rows a day. Point: “Ten… eleven, twelve!”")
 
 
 def number_line_ws():
@@ -112,7 +112,7 @@ def dot_masjid_ws():
 
 
 def num_sheets():
-    return [number_ws(n) for n in range(1, 11)] + [teens_ws(11), teens_ws(16), number_line_ws(), count_match_ws(), more_less_ws(), dot_star_ws(), dot_masjid_ws()]
+    return [number_ws(n) for n in range(1, 11)] + [teens_ws(), number_line_ws(), more_less_ws(), dot_star_ws(), dot_masjid_ws()]
 
 
 # ================================================================ SHAPES, PATTERNS & PUZZLES
@@ -234,4 +234,4 @@ def big_small_sort_ws():
 
 
 def think_sheets():
-    return [trace_shapes_ws(), colour_by_shape_ws(), colour_code_ws(), shapes_real_ws(), patterns_ws(), beads_ws(), shadows_ws(), animal_food_ws(), odd_one_ws(), big_small_sort_ws()]
+    return [trace_shapes_ws(), colour_by_shape_ws(), colour_code_ws(), patterns_ws(), beads_ws(), animal_food_ws(), odd_one_ws()]
