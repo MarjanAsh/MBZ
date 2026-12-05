@@ -33,7 +33,7 @@ CSS = r"""
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#d6d3d1;font-family:Nunito,'Noto Color Emoji',sans-serif;color:#1f2937;font-size:11.5px;line-height:1.38}
-.page{width:210mm;height:297mm;margin:10mm auto;background:#fffdf7;position:relative;overflow:hidden;
+.page{width:210mm;height:297mm;margin:10mm auto;background:#ffffff;position:relative;overflow:hidden;
   padding:11mm 11mm 13mm;display:flex;flex-direction:column;gap:3.2mm;box-shadow:0 2px 14px rgba(0,0,0,.18)}
 @media print{body{background:none}.page{margin:0;box-shadow:none;page-break-after:always;break-after:page}}
 .page::before{content:"";position:absolute;inset:4.5mm;border:2px dashed var(--c);border-radius:7mm;opacity:.35;pointer-events:none}

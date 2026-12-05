@@ -1,7 +1,7 @@
 # Bismillah Learning Journey — Muhammad bin Zarkhaiz
 
 ## 📕 Print & binding version (279 pages)
-**`output/MBZ_Complete_Book_279_with_Binding_Margins.pdf`** — the full 279-page collection with binding margins on every page:
+**`output/MBZ_Complete_Book_279_with_Binding_Margins.pdf`** — the full 279-page collection on a plain white background, with binding margins on every page:
 15 mm left and right, about 21 mm top and bottom (content shrunk evenly to 85.7%, A4 size kept). Equal side margins work for
 single- or double-sided printing and for spiral, comb or glued binding. Made with `python3 build/binding.py IN.pdf OUT.pdf 15`.
 

@@ -55,7 +55,7 @@ def main():
     cards = "".join(f'''<div style="background:#fff;border:3px solid {c};border-radius:6mm;padding:3mm 4mm;display:flex;gap:3mm;align-items:center">
 <span class="em" style="font-size:34px">{ic}</span><div style="flex:1"><div class="fred" style="font-size:15px;color:{c}">{t}</div><div style="font-size:11px;color:#374151">{d}</div></div>
 <div class="center"><div class="fred" style="font-size:22px;color:{c}">{counts[n]}</div><div style="font-size:9.5px">pages</div></div></div>''' for n, t, d, c, s, ic, _ in BOOKS)
-    cover = f'''<section class="page" style="--c:#0f766e;--s:#ccfbf1;padding:0;background:linear-gradient(170deg,#0f3d3e 0%,#115e59 40%,#fffdf7 40.2%)">
+    cover = f'''<section class="page" style="--c:#0f766e;--s:#ccfbf1;padding:0;background:linear-gradient(170deg,#0f3d3e 0%,#115e59 40%,#ffffff 40.2%)">
 <div style="position:absolute;inset:0;pointer-events:none">{"".join(f'<span class="em" style="position:absolute;left:{x}%;top:{y}%;font-size:{z}px">{e}</span>' for x, y, z, e in [(8, 5, 22, "⭐"), (88, 7, 20, "🌙"), (76, 22, 15, "✨"), (14, 26, 15, "✨")])}</div>
 <div style="text-align:center;padding-top:13mm;color:#fff;position:relative"><div class="ar" style="font-size:28px;color:#fde68a">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div class="fred" style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#99f6e4">The Complete Home School Collection</div>

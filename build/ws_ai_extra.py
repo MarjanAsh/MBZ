@@ -136,7 +136,7 @@ def cover(sections):
     tiles_ = "".join(f'<div class="center" style="background:{s};border-radius:5mm;padding:2.5mm 1mm"><div class="em" style="font-size:28px">{ic}</div><div class="fred" style="font-size:12px;margin-top:1mm">{lab}</div><div style="font-size:10px;color:#4b5563">{n} worksheets</div></div>'
                      for (lab, c, s, ic, _, _), n in sections)
     total = sum(n for _, n in sections)
-    return {"sec": "gen", "html": f'''<section class="page" style="--c:#b45309;--s:#fef3c7;padding:0;background:linear-gradient(170deg,#7c2d12 0%,#b45309 44%,#fffdf7 44.2%)">
+    return {"sec": "gen", "html": f'''<section class="page" style="--c:#b45309;--s:#fef3c7;padding:0;background:linear-gradient(170deg,#7c2d12 0%,#b45309 44%,#ffffff 44.2%)">
 <div style="position:absolute;inset:0;pointer-events:none">{"".join(f'<span class="em" style="position:absolute;left:{x}%;top:{y}%;font-size:{z}px">{e}</span>' for x, y, z, e in [(8, 5, 22, "⭐"), (88, 8, 18, "✨"), (75, 24, 16, "⭐"), (12, 28, 15, "✨"), (92, 32, 18, "⭐")])}</div>
 <div style="text-align:center;padding-top:15mm;color:#fff;position:relative">
 <div class="ar" style="font-size:28px;color:#fde68a">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>

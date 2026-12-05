@@ -404,7 +404,7 @@ def cut_sheets():
 def cover(counts, total):
     tiles_ = "".join(f'<div class="center" style="background:{s};border-radius:5mm;padding:3mm 1mm"><div class="em" style="font-size:30px">{ic}</div><div class="fred" style="font-size:13px;margin-top:1mm">{lab}</div><div style="font-size:10px;color:#4b5563">{n} activities</div></div>'
                      for (lab, c, s, ic, _, _), n in counts)
-    return {"sec": "car", "html": f'''<section class="page" style="--c:#dc2626;--s:#fee2e2;padding:0;background:linear-gradient(175deg,#1e3a8a 0%,#2563eb 40%,#fffdf7 40.2%)">
+    return {"sec": "car", "html": f'''<section class="page" style="--c:#dc2626;--s:#fee2e2;padding:0;background:linear-gradient(175deg,#1e3a8a 0%,#2563eb 40%,#ffffff 40.2%)">
 <div style="position:absolute;inset:0;pointer-events:none">{"".join(f'<span class="em" style="position:absolute;left:{x}%;top:{y}%;font-size:{z}px">{e}</span>' for x, y, z, e in [(8, 6, 22, "⭐"), (88, 7, 20, "🌙"), (78, 22, 15, "✨"), (14, 26, 15, "✨")])}</div>
 <div style="text-align:center;padding-top:14mm;color:#fff;position:relative"><div class="ar" style="font-size:26px;color:#fde68a">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div class="fred" style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#bfdbfe">Bismillah Learning Journey</div>

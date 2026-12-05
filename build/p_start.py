@@ -3,7 +3,7 @@ from lib import *
 
 def cover():
     return {"section": "start", "title": "Cover", "html": f"""
-<section class="page" style="--c:#0f766e;--s:#ccfbf1;padding:0;background:linear-gradient(170deg,#0f3d3e 0%,#115e59 48%,#fffdf7 48.2%)">
+<section class="page" style="--c:#0f766e;--s:#ccfbf1;padding:0;background:linear-gradient(170deg,#0f3d3e 0%,#115e59 48%,#ffffff 48.2%)">
   <div style="position:absolute;inset:0;pointer-events:none">
     {''.join(f'<span class="em" style="position:absolute;left:{x}%;top:{y}%;font-size:{s}px;opacity:.9">{e}</span>' for x,y,s,e in [(8,5,22,'⭐'),(86,7,18,'✨'),(70,18,14,'⭐'),(18,20,14,'✨'),(30,12,16,'⭐'),(92,30,16,'⭐'),(4,34,16,'✨')])}
   </div>

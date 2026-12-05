@@ -339,7 +339,7 @@ def helper_pages():
 def cover():
     tiles_ = "".join(f'<div class="center" style="background:{s};border-radius:5mm;padding:3mm 1mm"><div class="em" style="font-size:30px">{ic}</div><div class="fred" style="font-size:12.5px;margin-top:1mm">{lab}</div></div>'
                      for k, (lab, c, s, ic) in TSEC.items() if k != "start")
-    return {"sec": "start", "html": f'''<section class="page" style="--c:#b45309;--s:#fef3c7;padding:0;background:linear-gradient(175deg,#4c1d95 0%,#7c3aed 42%,#fffdf7 42.2%)">
+    return {"sec": "start", "html": f'''<section class="page" style="--c:#b45309;--s:#fef3c7;padding:0;background:linear-gradient(175deg,#4c1d95 0%,#7c3aed 42%,#ffffff 42.2%)">
 <div style="position:absolute;inset:0;pointer-events:none">{"".join(f'<span class="em" style="position:absolute;left:{x}%;top:{y}%;font-size:{z}px">{e}</span>' for x, y, z, e in [(8, 6, 22, "⭐"), (88, 7, 20, "🌙"), (78, 24, 15, "✨"), (14, 28, 15, "✨")])}</div>
 <div style="text-align:center;padding-top:15mm;color:#fff;position:relative"><div class="ar" style="font-size:26px;color:#fde68a">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div class="fred" style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#ddd6fe">Bismillah Learning Journey</div>
